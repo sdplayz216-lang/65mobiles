@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://65mobile.vercel.com/sitemap.xml
