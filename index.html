@@ -11,6 +11,9 @@
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       const theme = savedTheme || (prefersDark ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
+
+      const savedLang = localStorage.getItem("65mobiles_lang") || "en";
+      document.documentElement.setAttribute("lang", savedLang);
     })();
   </script>
   <style>
@@ -100,10 +103,10 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Kannada", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.55;
       padding-bottom: 96px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -125,7 +128,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       justify-content: space-between;
     }
 
@@ -160,8 +163,8 @@
 
     .search-box {
       flex: 1;
-      min-width: 220px;
-      max-width: 400px;
+      min-width: 210px;
+      max-width: 370px;
       position: relative;
     }
 
@@ -170,7 +173,7 @@
       padding: 9px 16px 9px 38px;
       border: 1.5px solid var(--border);
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: var(--bg);
       color: var(--text-main);
       transition: all 0.2s;
@@ -196,19 +199,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+      gap: 5px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -234,6 +237,18 @@
     .pill-btn.accent-pill:hover {
       background: var(--primary);
       border-color: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    .lang-pill {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .lang-pill:hover {
+      background: var(--primary);
       color: var(--primary-contrast);
     }
 
@@ -264,16 +279,16 @@
     }
 
     .hero-text h1 {
-      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
       font-weight: 800;
-      margin-bottom: 5px;
-      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
     }
 
     .hero-text p {
       color: #cbd5e1;
-      font-size: 0.92rem;
-      max-width: 620px;
+      font-size: 0.91rem;
+      max-width: 640px;
     }
 
     .quick-categories {
@@ -288,7 +303,7 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -377,7 +392,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-main);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-family: inherit;
     }
 
@@ -393,7 +408,7 @@
     }
 
     .results-meta {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -444,7 +459,7 @@
       background: var(--success-bg);
       color: var(--success);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       padding: 4px 9px;
       border-radius: 8px;
     }
@@ -557,7 +572,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
@@ -569,7 +584,7 @@
 
     .key-specs li strong {
       color: var(--text-main);
-      min-width: 76px;
+      min-width: 82px;
       font-weight: 600;
     }
 
@@ -582,7 +597,7 @@
     .btn {
       padding: 8px 11px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       border: 1.5px solid transparent;
@@ -670,12 +685,12 @@
     }
 
     .store-header h2 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
     }
 
     .store-header p {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--text-muted);
     }
 
@@ -709,7 +724,7 @@
     }
 
     .service-card h3 {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       margin-bottom: 5px;
     }
@@ -730,7 +745,7 @@
     }
 
     .booking-box h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
@@ -768,7 +783,7 @@
     }
 
     .empty-state h3 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       margin-bottom: 6px;
     }
 
@@ -851,7 +866,7 @@
       color: #e2e8f0;
       padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -862,7 +877,7 @@
       color: #fff;
       padding: 9px 18px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -918,7 +933,7 @@
     }
 
     .modal-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
@@ -1173,7 +1188,7 @@
       align-items: center;
       gap: 12px;
       color: var(--text-light);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     @media (max-width: 640px) {
@@ -1198,21 +1213,24 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search phones, chipsets, cameras..." autocomplete="off" />
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search phones, chipsets, cameras..." autocomplete="off" />
       </div>
 
       <div class="nav-actions">
-        <button class="pill-btn accent-pill" id="openEmiModalBtn" title="Calculate EMI & Old Phone Exchange">
+        <button class="pill-btn accent-pill" id="openEmiModalBtn" data-i18n="navEmi" title="Calculate EMI & Old Phone Exchange">
           ₹ EMI &amp; Exchange
         </button>
-        <button class="pill-btn" id="openManagerBtn" title="Add Phones & Configure Shop">
+        <button class="pill-btn" id="openManagerBtn" data-i18n="navManage" title="Add Phones & Configure Shop">
           + Manage Catalog
         </button>
         <button class="pill-btn" id="savedFilterBtn" title="View Saved Smartphones">
-          ♥ Saved <span class="badge-count" id="savedCount">0</span>
+          ♥ <span data-i18n="navSaved">Saved</span> <span class="badge-count" id="savedCount">0</span>
         </button>
         <button class="pill-btn" id="headerCompareBtn" title="Open Comparison Table">
-          ⇄ Compare <span class="badge-count" id="headerCompareCount">0</span>
+          ⇄ <span data-i18n="navCompare">Compare</span> <span class="badge-count" id="headerCompareCount">0</span>
+        </button>
+        <button class="pill-btn lang-pill" id="langToggleBtn" aria-label="Switch Language between English and Kannada" title="Switch Language (English / ಕನ್ನಡ)">
+          🌐 <span id="langLabel">ಕನ್ನಡ</span>
         </button>
         <button class="pill-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Theme">
           <span id="themeIcon">🌙</span>
@@ -1226,15 +1244,15 @@
   <section class="hero-strip">
     <div class="hero-inner">
       <div class="hero-text">
-        <h1>Find, Compare &amp; Buy Your Next 5G Smartphone</h1>
-        <p>Verified specs, 65Mobiles Spec Scores, instant side-by-side comparison, EMI &amp; exchange estimator, and express repair booking.</p>
+        <h1 data-i18n="heroTitle">Find, Compare &amp; Buy Your Next 5G Smartphone</h1>
+        <p data-i18n="heroSubtitle">Verified specs, 65Mobiles Spec Scores, instant side-by-side comparison, EMI &amp; exchange estimator, and express repair booking.</p>
       </div>
       <div class="quick-categories" id="categoryChips">
-        <button class="cat-chip active" data-cat="all">All Phones</button>
-        <button class="cat-chip" data-cat="camera">Camera Beasts</button>
-        <button class="cat-chip" data-cat="gaming">Gaming &amp; Performance</button>
-        <button class="cat-chip" data-cat="battery">Battery Kings</button>
-        <button class="cat-chip" data-cat="value">Best Value</button>
+        <button class="cat-chip active" data-cat="all" data-i18n="catAll">All Phones</button>
+        <button class="cat-chip" data-cat="camera" data-i18n="catCamera">Camera Beasts</button>
+        <button class="cat-chip" data-cat="gaming" data-i18n="catGaming">Gaming &amp; Performance</button>
+        <button class="cat-chip" data-cat="battery" data-i18n="catBattery">Battery Kings</button>
+        <button class="cat-chip" data-cat="value" data-i18n="catValue">Best Value</button>
       </div>
     </div>
   </section>
@@ -1248,18 +1266,18 @@
       <div class="filter-controls">
         <div class="select-group">
           <select id="priceFilter" aria-label="Filter by price">
-            <option value="all">All Price Ranges</option>
-            <option value="under20">Under ₹20,000</option>
-            <option value="20to40">₹20,000 – ₹40,000</option>
-            <option value="40to70">₹40,000 – ₹70,000</option>
-            <option value="above70">Above ₹70,000</option>
+            <option value="all" data-i18n="priceAll">All Price Ranges</option>
+            <option value="under20" data-i18n="priceUnder20">Under ₹20,000</option>
+            <option value="20to40" data-i18n="price20to40">₹20,000 – ₹40,000</option>
+            <option value="40to70" data-i18n="price40to70">₹40,000 – ₹70,000</option>
+            <option value="above70" data-i18n="priceAbove70">Above ₹70,000</option>
           </select>
 
           <select id="sortSelect" aria-label="Sort smartphones">
-            <option value="featured">Sort: Featured</option>
-            <option value="scoreDesc">65Mobiles Score: High to Low</option>
-            <option value="priceAsc">Price: Low to High</option>
-            <option value="priceDesc">Price: High to Low</option>
+            <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+            <option value="scoreDesc" data-i18n="sortScore">65Mobiles Score: High to Low</option>
+            <option value="priceAsc" data-i18n="sortPriceAsc">Price: Low to High</option>
+            <option value="priceDesc" data-i18n="sortPriceDesc">Price: High to Low</option>
           </select>
         </div>
 
@@ -1274,64 +1292,64 @@
     <section class="store-section" id="storeDesk">
       <div class="store-header">
         <div>
-          <h2>65Mobiles Store, Accessories &amp; Express Repair Desk</h2>
-          <p>Order smartphones, book same-day screen/battery repairs, or enquire about mobile accessories directly on WhatsApp.</p>
+          <h2 data-i18n="storeHeading">65Mobiles Store, Accessories &amp; Express Repair Desk</h2>
+          <p data-i18n="storeSubheading">Order smartphones, book same-day screen/battery repairs, or enquire about mobile accessories directly on WhatsApp.</p>
         </div>
-        <button class="btn btn-outline" onclick="openManagerModal('settings')">⚙ Set Shop WhatsApp Number</button>
+        <button class="btn btn-outline" onclick="openManagerModal('settings')" data-i18n="setWhatsappBtn">⚙ Set Shop WhatsApp Number</button>
       </div>
 
       <div class="store-grid">
         <div class="service-cards">
           <div class="service-card">
             <span class="service-icon">📱</span>
-            <h3>5G Smartphone Sales</h3>
-            <p>Brand-new sealed units with GST invoice, instant bank cashback, and old-phone exchange upgrades.</p>
+            <h3 data-i18n="srvSalesTitle">5G Smartphone Sales</h3>
+            <p data-i18n="srvSalesDesc">Brand-new sealed units with GST invoice, instant bank cashback, and old-phone exchange upgrades.</p>
           </div>
           <div class="service-card">
             <span class="service-icon">🛠️</span>
-            <h3>Express Mobile Service</h3>
-            <p>Original-grade display replacement, battery swaps, charging port repair, and software flashing.</p>
+            <h3 data-i18n="srvRepairTitle">Express Mobile Service</h3>
+            <p data-i18n="srvRepairDesc">Original-grade display replacement, battery swaps, charging port repair, and software flashing.</p>
           </div>
           <div class="service-card">
             <span class="service-icon">🎧</span>
-            <h3>Covers &amp; Accessories</h3>
-            <p>UV tempered glass, shockproof covers, fast PD chargers, TWS earbuds, neckbands, and pendrives.</p>
+            <h3 data-i18n="srvAccTitle">Covers &amp; Accessories</h3>
+            <p data-i18n="srvAccDesc">UV tempered glass, shockproof covers, fast PD chargers, TWS earbuds, neckbands, and pendrives.</p>
           </div>
           <div class="service-card">
             <span class="service-icon">🔄</span>
-            <h3>Instant Old Phone Exchange</h3>
-            <p>Get top resale value for your working or cracked smartphone toward any new 5G model.</p>
+            <h3 data-i18n="srvExTitle">Instant Old Phone Exchange</h3>
+            <p data-i18n="srvExDesc">Get top resale value for your working or cracked smartphone toward any new 5G model.</p>
           </div>
         </div>
 
         <form class="booking-box" id="serviceBookingForm">
-          <h3>Quick WhatsApp Enquiry / Repair Booking</h3>
+          <h3 data-i18n="bookingTitle">Quick WhatsApp Enquiry / Repair Booking</h3>
           <div class="form-row-2">
             <div class="field-group">
-              <label for="serviceType">Service Required</label>
+              <label for="serviceType" data-i18n="labelServiceReq">Service Required</label>
               <select id="serviceType" required>
-                <option value="New Smartphone Purchase">New Smartphone Purchase</option>
-                <option value="Screen / Battery Repair">Screen / Battery Repair</option>
-                <option value="Old Phone Exchange Quote">Old Phone Exchange Quote</option>
-                <option value="Mobile Covers, Chargers & Pendrives">Covers, Chargers &amp; Pendrives</option>
+                <option value="New Smartphone Purchase" data-i18n="optPurchase">New Smartphone Purchase</option>
+                <option value="Screen / Battery Repair" data-i18n="optRepair">Screen / Battery Repair</option>
+                <option value="Old Phone Exchange Quote" data-i18n="optExchange">Old Phone Exchange Quote</option>
+                <option value="Mobile Covers, Chargers & Pendrives" data-i18n="optAccessories">Covers, Chargers &amp; Pendrives</option>
               </select>
             </div>
             <div class="field-group">
-              <label for="serviceModel">Phone Model</label>
-              <input type="text" id="serviceModel" placeholder="e.g., Vivo V80 5G / Redmi Note 14" required />
+              <label for="serviceModel" data-i18n="labelPhoneModel">Phone Model</label>
+              <input type="text" id="serviceModel" data-i18n-placeholder="phPhoneModel" placeholder="e.g., Vivo V80 5G / Redmi Note 14" required />
             </div>
           </div>
           <div class="form-row-2">
             <div class="field-group">
-              <label for="customerName">Your Name</label>
-              <input type="text" id="customerName" placeholder="Enter your name" required />
+              <label for="customerName" data-i18n="labelCustName">Your Name</label>
+              <input type="text" id="customerName" data-i18n-placeholder="phCustName" placeholder="Enter your name" required />
             </div>
             <div class="field-group">
-              <label for="serviceNote">Issue / Variant Note</label>
-              <input type="text" id="serviceNote" placeholder="e.g., 8GB/256GB or Display crack" />
+              <label for="serviceNote" data-i18n="labelIssueNote">Issue / Variant Note</label>
+              <input type="text" id="serviceNote" data-i18n-placeholder="phIssueNote" placeholder="e.g., 8GB/256GB or Display crack" />
             </div>
           </div>
-          <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:10px;">
+          <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:10px;" data-i18n="btnSendWa">
             Send Enquiry on WhatsApp
           </button>
         </form>
@@ -1344,7 +1362,7 @@
     <div class="dock-inner">
       <div class="dock-items" id="dockItems"></div>
       <div class="dock-actions">
-        <button class="btn-clear-dock" id="clearCompareBtn">Clear</button>
+        <button class="btn-clear-dock" id="clearCompareBtn" data-i18n="btnClear">Clear</button>
         <button class="btn-launch-compare" id="launchCompareBtn">Compare Now</button>
       </div>
     </div>
@@ -1395,11 +1413,179 @@
   </div>
 
   <footer>
-    <div><strong>65Mobiles</strong> — Smartphone Sales, Comparison, Service &amp; Accessories</div>
-    <div>Prices shown are indicative Indian market prices (INR).</div>
+    <div><strong>65Mobiles</strong> — <span data-i18n="footerTagline">Smartphone Sales, Comparison, Service &amp; Accessories</span></div>
+    <div data-i18n="footerDisclaimer">Prices shown are indicative Indian market prices (INR).</div>
   </footer>
 
   <script>
+    // Bilingual Dictionary (English & Kannada)
+    const I18N = {
+      en: {
+        langToggleTarget: "ಕನ್ನಡ",
+        themeDark: "Dark",
+        themeLight: "Light",
+        searchPlaceholder: "Search phones, chipsets, cameras...",
+        navEmi: "₹ EMI & Exchange",
+        navManage: "+ Manage Catalog",
+        navSaved: "Saved",
+        navCompare: "Compare",
+        heroTitle: "Find, Compare & Buy Your Next 5G Smartphone",
+        heroSubtitle: "Verified specs, 65Mobiles Spec Scores, instant side-by-side comparison, EMI & exchange estimator, and express repair booking.",
+        catAll: "All Phones",
+        catCamera: "Camera Beasts",
+        catGaming: "Gaming & Performance",
+        catBattery: "Battery Kings",
+        catValue: "Best Value",
+        brandAll: "All",
+        priceAll: "All Price Ranges",
+        priceUnder20: "Under ₹20,000",
+        price20to40: "₹20,000 – ₹40,000",
+        price40to70: "₹40,000 – ₹70,000",
+        priceAbove70: "Above ₹70,000",
+        sortFeatured: "Sort: Featured",
+        sortScore: "65Mobiles Score: High to Low",
+        sortPriceAsc: "Price: Low to High",
+        sortPriceDesc: "Price: High to Low",
+        showingSingle: "Showing 1 smartphone",
+        showingPlural: "Showing {count} smartphones",
+        savedSuffix: " (Saved)",
+        specScore: "Spec Score",
+        storeBadge: "Store",
+        emiFrom: "EMI from ₹{emi}/mo ↗",
+        lblProcessor: "Processor",
+        lblDisplay: "Display",
+        lblCamera: "Camera",
+        lblBattery: "Battery",
+        btnFullSpecs: "Full Specs",
+        btnAddCompare: "+ Compare",
+        btnAddedCompare: "✓ Added",
+        btnWhatsapp: "WhatsApp",
+        emptyTitle: "No matching smartphones found",
+        emptyDesc: "Try clearing your search term or switching brand and price filters.",
+        btnResetFilters: "Reset All Filters",
+        storeHeading: "65Mobiles Store, Accessories & Express Repair Desk",
+        storeSubheading: "Order smartphones, book same-day screen/battery repairs, or enquire about mobile accessories directly on WhatsApp.",
+        setWhatsappBtn: "⚙ Set Shop WhatsApp Number",
+        srvSalesTitle: "5G Smartphone Sales",
+        srvSalesDesc: "Brand-new sealed units with GST invoice, instant bank cashback, and old-phone exchange upgrades.",
+        srvRepairTitle: "Express Mobile Service",
+        srvRepairDesc: "Original-grade display replacement, battery swaps, charging port repair, and software flashing.",
+        srvAccTitle: "Covers & Accessories",
+        srvAccDesc: "UV tempered glass, shockproof covers, fast PD chargers, TWS earbuds, neckbands, and pendrives.",
+        srvExTitle: "Instant Old Phone Exchange",
+        srvExDesc: "Get top resale value for your working or cracked smartphone toward any new 5G model.",
+        bookingTitle: "Quick WhatsApp Enquiry / Repair Booking",
+        labelServiceReq: "Service Required",
+        optPurchase: "New Smartphone Purchase",
+        optRepair: "Screen / Battery Repair",
+        optExchange: "Old Phone Exchange Quote",
+        optAccessories: "Covers, Chargers & Pendrives",
+        labelPhoneModel: "Phone Model",
+        phPhoneModel: "e.g., Vivo V80 5G / Redmi Note 14",
+        labelCustName: "Your Name",
+        phCustName: "Enter your name",
+        labelIssueNote: "Issue / Variant Note",
+        phIssueNote: "e.g., 8GB/256GB or Display crack",
+        btnSendWa: "Send Enquiry on WhatsApp",
+        btnClear: "Clear",
+        compareNowCount: "Compare Now ({count}/3)",
+        selectMoreCompare: "Select {count} more to compare",
+        footerTagline: "Smartphone Sales, Comparison, Service & Accessories",
+        footerDisclaimer: "Prices shown are indicative Indian market prices (INR).",
+        modalDetailTitle: "{name} — Complete Specifications",
+        modalCompareTitle: "Side-by-Side Smartphone Comparison",
+        modalEmiTitle: "EMI & Old-Phone Exchange Calculator",
+        modalManagerTitle: "65Mobiles Catalog & Shop Manager",
+        whyBuy: "Why Buy {name}",
+        thingsConsider: "Things to Consider",
+        diffOnlyLabel: "Highlight Differences Only",
+        comparingCount: "Comparing {count} devices",
+        btnRemove: "Remove"
+      },
+      kn: {
+        langToggleTarget: "English",
+        themeDark: "ಡಾರ್ಕ್",
+        themeLight: "ಲೈಟ್",
+        searchPlaceholder: "ಫೋನ್‌ಗಳು, ಪ್ರೊಸೆಸರ್‌ಗಳು, ಕ್ಯಾಮೆರಾಗಳನ್ನು ಹುಡುಕಿ...",
+        navEmi: "₹ EMI ಮತ್ತು ವಿನಿಮಯ",
+        navManage: "+ ಕ್ಯಾಟಲಾಗ್ ನಿರ್ವಹಿಸಿ",
+        navSaved: "ಉಳಿಸಿದವು",
+        navCompare: "ಹೋಲಿಸಿ",
+        heroTitle: "ನಿಮ್ಮ ಮುಂದಿನ 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಹುಡುಕಿ, ಹೋಲಿಸಿ ಮತ್ತು ಖರೀದಿಸಿ",
+        heroSubtitle: "ಪರಿಶೀಲಿಸಿದ ವೈಶಿಷ್ಟ್ಯಗಳು, 65Mobiles ಸ್ಪೆಕ್ ಸ್ಕೋರ್‌ಗಳು, ತಕ್ಷಣದ ನೇರ ಹೋಲಿಕೆ, EMI ಮತ್ತು ವಿನಿಮಯ ಅಂದಾಜು ಹಾಗೂ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರಿಪೇರಿ ಬುಕಿಂಗ್.",
+        catAll: "ಎಲ್ಲಾ ಫೋನ್‌ಗಳು",
+        catCamera: "ಕ್ಯಾಮೆರಾ ಫೋನ್‌ಗಳು",
+        catGaming: "ಗೇಮಿಂಗ್ ಮತ್ತು ವೇಗ",
+        catBattery: "ಬ್ಯಾಟರಿ ಕಿಂಗ್ಸ್",
+        catValue: "ಉತ್ತಮ ಮೌಲ್ಯ",
+        brandAll: "ಎಲ್ಲಾ",
+        priceAll: "ಎಲ್ಲಾ ಬೆಲೆ ಶ್ರೇಣಿಗಳು",
+        priceUnder20: "₹20,000 ಒಳಗೆ",
+        price20to40: "₹20,000 – ₹40,000",
+        price40to70: "₹40,000 – ₹70,000",
+        priceAbove70: "₹70,000 ಮೇಲ್ಪಟ್ಟು",
+        sortFeatured: "ವಿಂಗಡಿಸಿ: ವಿಶೇಷ",
+        sortScore: "65Mobiles ಸ್ಕೋರ್: ಹೆಚ್ಚು - ಕಡಿಮೆ",
+        sortPriceAsc: "ಬೆಲೆ: ಕಡಿಮೆ - ಹೆಚ್ಚು",
+        sortPriceDesc: "ಬೆಲೆ: ಹೆಚ್ಚು - ಕಡಿಮೆ",
+        showingSingle: "1 ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+        showingPlural: "{count} ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+        savedSuffix: " (ಉಳಿಸಿದವು)",
+        specScore: "ಸ್ಪೆಕ್ ಸ್ಕೋರ್",
+        storeBadge: "ಸ್ಟೋರ್",
+        emiFrom: "EMI ₹{emi}/ತಿಂಗಳು ↗",
+        lblProcessor: "ಪ್ರೊಸೆಸರ್",
+        lblDisplay: "ಡಿಸ್‌ಪ್ಲೇ",
+        lblCamera: "ಕ್ಯಾಮೆರಾ",
+        lblBattery: "ಬ್ಯಾಟರಿ",
+        btnFullSpecs: "ಪೂರ್ಣ ವಿವರ",
+        btnAddCompare: "+ ಹೋಲಿಸಿ",
+        btnAddedCompare: "✓ ಸೇರಿಸಲಾಗಿದೆ",
+        btnWhatsapp: "ವಾಟ್ಸಾಪ್",
+        emptyTitle: "ಹೊಂದಾಣಿಕೆಯ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+        emptyDesc: "ನಿಮ್ಮ ಹುಡುಕಾಟ ಪದವನ್ನು ತೆರವುಗೊಳಿಸಿ ಅಥವಾ ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ಬೆಲೆ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ.",
+        btnResetFilters: "ಎಲ್ಲಾ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
+        storeHeading: "65Mobiles ಸ್ಟೋರ್, ಆಕ್ಸೆಸರೀಸ್ ಮತ್ತು ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರಿಪೇರಿ ಕೇಂದ್ರ",
+        storeSubheading: "ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಆರ್ಡರ್ ಮಾಡಿ, ಅದೇ ದಿನದ ಸ್ಕ್ರೀನ್/ಬ್ಯಾಟರಿ ರಿಪೇರಿ ಬುಕ್ ಮಾಡಿ, ಅಥವಾ ಮೊಬೈಲ್ ಆಕ್ಸೆಸರೀಸ್ ಬಗ್ಗೆ ನೇರವಾಗಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ.",
+        setWhatsappBtn: "⚙ ಅಂಗಡಿ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ಹೊಂದಿಸಿ",
+        srvSalesTitle: "5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಮಾರಾಟ",
+        srvSalesDesc: "GST ಬಿಲ್, ತಕ್ಷಣದ ಬ್ಯಾಂಕ್ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಮತ್ತು ಹಳೆಯ ಫೋನ್ ವಿನಿಮಯ ಸೌಲಭ್ಯದೊಂದಿಗೆ ಹೊಚ್ಚ ಹೊಸ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗಳು.",
+        srvRepairTitle: "ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಮೊಬೈಲ್ ಸರ್ವಿಸ್",
+        srvRepairDesc: "ಮೂಲ ಗುಣಮಟ್ಟದ ಡಿಸ್‌ಪ್ಲೇ ಬದಲಾವಣೆ, ಬ್ಯಾಟರಿ ಬದಲಾವಣೆ, ಚಾರ್ಜಿಂಗ್ ಪೋರ್ಟ್ ರಿಪೇರಿ ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಸೇವೆ.",
+        srvAccTitle: "ಕವರ್‌ಗಳು ಮತ್ತು ಆಕ್ಸೆಸರೀಸ್",
+        srvAccDesc: "UV ಟೆಂಪರ್ಡ್ ಗ್ಲಾಸ್, ಶಾಕ್‌ಪ್ರೂಫ್ ಕವರ್‌ಗಳು, ಫಾಸ್ಟ್ ಚಾರ್ಜರ್‌ಗಳು, TWS ಇಯರ್‌ಬಡ್ಸ್ ಮತ್ತು ಪೆನ್‌ಡ್ರೈವ್‌ಗಳು.",
+        srvExTitle: "ತಕ್ಷಣದ ಹಳೆಯ ಫೋನ್ ವಿನಿಮಯ",
+        srvExDesc: "ಹೊಸ 5G ಫೋನ್ ಖರೀದಿಯ ಮೇಲೆ ನಿಮ್ಮ ಹಳೆಯ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗೆ ಉತ್ತಮ ವಿನಿಮಯ ಮೌಲ್ಯ ಪಡೆಯಿರಿ.",
+        bookingTitle: "ತ್ವರಿತ ವಾಟ್ಸಾಪ್ ವಿಚಾರಣೆ / ರಿಪೇರಿ ಬುಕಿಂಗ್",
+        labelServiceReq: "ಅಗತ್ಯವಿರುವ ಸೇವೆ",
+        optPurchase: "ಹೊಸ ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಖರೀದಿ",
+        optRepair: "ಸ್ಕ್ರೀನ್ / ಬ್ಯಾಟರಿ ರಿಪೇರಿ",
+        optExchange: "ಹಳೆಯ ಫೋನ್ ವಿನಿಮಯ ದರ",
+        optAccessories: "ಕವರ್‌ಗಳು, ಚಾರ್ಜರ್ ಮತ್ತು ಪೆನ್‌ಡ್ರೈವ್",
+        labelPhoneModel: "ಫೋನ್ ಮಾಡೆಲ್",
+        phPhoneModel: "ಉದಾ: Vivo V80 5G / Redmi Note 14",
+        labelCustName: "ನಿಮ್ಮ ಹೆಸರು",
+        phCustName: "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        labelIssueNote: "ಸಮಸ್ಯೆ / ವೇರಿಯಂಟ್ ವಿವರ",
+        phIssueNote: "ಉದಾ: 8GB/256GB ಅಥವಾ ಡಿಸ್‌ಪ್ಲೇ ಸಮಸ್ಯೆ",
+        btnSendWa: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಣೆ ಕಳುಹಿಸಿ",
+        btnClear: "ತೆರವುಗೊಳಿಸಿ",
+        compareNowCount: "ಈಗ ಹೋಲಿಸಿ ({count}/3)",
+        selectMoreCompare: "ಹೋಲಿಸಲು ಇನ್ನೂ {count} ಆಯ್ಕೆಮಾಡಿ",
+        footerTagline: "ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಮಾರಾಟ, ಹೋಲಿಕೆ, ಸರ್ವಿಸ್ ಮತ್ತು ಆಕ್ಸೆಸರೀಸ್",
+        footerDisclaimer: "ತೋರಿಸಿರುವ ಬೆಲೆಗಳು ಅಂದಾಜು ಭಾರತೀಯ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳಾಗಿವೆ (INR).",
+        modalDetailTitle: "{name} — ಸಂಪೂರ್ಣ ವಿವರಗಳು",
+        modalCompareTitle: "ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗಳ ನೇರ ಹೋಲಿಕೆ",
+        modalEmiTitle: "EMI ಮತ್ತು ಹಳೆಯ ಫೋನ್ ವಿನಿಮಯ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+        modalManagerTitle: "65Mobiles ಕ್ಯಾಟಲಾಗ್ ಮತ್ತು ಅಂಗಡಿ ನಿರ್ವಹಣೆ",
+        whyBuy: "{name} ಏಕೆ ಖರೀದಿಸಬೇಕು",
+        thingsConsider: "ಗಮನಿಸಬೇಕಾದ ಅಂಶಗಳು",
+        diffOnlyLabel: "ವ್ಯತ್ಯಾಸಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ",
+        comparingCount: "{count} ಫೋನ್‌ಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ",
+        btnRemove: "ತೆಗೆದುಹಾಕಿ"
+      }
+    };
+
     // Built-in Smartphone Catalog Dataset
     const DEFAULT_PHONES = [
       {
@@ -1687,8 +1873,45 @@
       savedIds: JSON.parse(localStorage.getItem("65mobiles_saved") || "[]"),
       customPhones: JSON.parse(localStorage.getItem("65mobiles_custom_phones") || "[]"),
       shopWhatsapp: localStorage.getItem("65mobiles_whatsapp") || "919876543210",
-      theme: document.documentElement.getAttribute("data-theme") || "light"
+      theme: document.documentElement.getAttribute("data-theme") || "light",
+      lang: localStorage.getItem("65mobiles_lang") || "en"
     };
+
+    function t(key, vars = {}) {
+      let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      Object.keys(vars).forEach(k => {
+        str = str.replace(`{${k}}`, vars[k]);
+      });
+      return str;
+    }
+
+    // Language Management
+    function applyLanguage(lang) {
+      state.lang = lang === "kn" ? "kn" : "en";
+      localStorage.setItem("65mobiles_lang", state.lang);
+      document.documentElement.setAttribute("lang", state.lang);
+
+      document.getElementById("langLabel").textContent = t("langToggleTarget");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+
+      applyTheme(state.theme);
+      initBrands();
+      renderGrid();
+      updateCompareDock();
+    }
+
+    function toggleLanguage() {
+      applyLanguage(state.lang === "en" ? "kn" : "en");
+    }
 
     // Theme Management
     function applyTheme(theme) {
@@ -1702,11 +1925,11 @@
 
       if (theme === "dark") {
         iconEl.textContent = "☀️";
-        labelEl.textContent = "Light";
+        labelEl.textContent = t("themeLight");
         btnEl.title = "Switch to Light Mode";
       } else {
         iconEl.textContent = "🌙";
-        labelEl.textContent = "Dark";
+        labelEl.textContent = t("themeDark");
         btnEl.title = "Switch to Dark Mode";
       }
     }
@@ -1814,7 +2037,7 @@
       const brands = ["All", ...new Set(phones.map(p => p.brand))];
       if (!brands.includes(state.brand)) state.brand = "All";
       brandChips.innerHTML = brands.map(b => `
-        <button class="brand-chip ${state.brand === b ? "active" : ""}" data-brand="${escapeHTML(b)}">${escapeHTML(b)}</button>
+        <button class="brand-chip ${state.brand === b ? "active" : ""}" data-brand="${escapeHTML(b)}">${b === "All" ? escapeHTML(t("brandAll")) : escapeHTML(b)}</button>
       `).join("");
     }
 
@@ -1845,16 +2068,20 @@
 
     function renderGrid() {
       const list = getFilteredPhones();
-      resultsCount.textContent = `Showing ${list.length} smartphone${list.length === 1 ? "" : "s"}${state.savedOnly ? " (Saved)" : ""}`;
+      const baseText = list.length === 1
+        ? t("showingSingle")
+        : t("showingPlural", { count: list.length });
+      resultsCount.textContent = `${baseText}${state.savedOnly ? t("savedSuffix") : ""}`;
+
       savedCount.textContent = state.savedIds.length;
       savedFilterBtn.classList.toggle("active", state.savedOnly);
 
       if (!list.length) {
         phoneGrid.innerHTML = `
           <div class="empty-state">
-            <h3>No matching smartphones found</h3>
-            <p>Try clearing your search term or switching brand and price filters.</p>
-            <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+            <h3>${escapeHTML(t("emptyTitle"))}</h3>
+            <p>${escapeHTML(t("emptyDesc"))}</p>
+            <button class="btn btn-primary" onclick="resetAllFilters()">${escapeHTML(t("btnResetFilters"))}</button>
           </div>
         `;
         return;
@@ -1870,9 +2097,9 @@
           <article class="phone-card ${isCompared ? "in-compare" : ""}">
             <div>
               <div class="card-top-badges">
-                <span class="spec-score">${phone.score}% <small>Spec Score</small></span>
+                <span class="spec-score">${phone.score}% <small>${escapeHTML(t("specScore"))}</small></span>
                 <div class="tag-and-save">
-                  ${phone.isCustom ? `<span class="custom-badge">Store</span>` : ""}
+                  ${phone.isCustom ? `<span class="custom-badge">${escapeHTML(t("storeBadge"))}</span>` : ""}
                   <span class="tag-pill">${escapeHTML(phone.tag)}</span>
                   <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${phone.id}')" title="${isSaved ? "Remove from Saved" : "Save Smartphone"}" aria-label="Save ${escapeHTML(phone.name)}">
                     ${isSaved ? "♥" : "♡"}
@@ -1886,25 +2113,25 @@
                   <h2>${escapeHTML(phone.name)}</h2>
                   <div class="phone-variant">${escapeHTML(phone.variant)}</div>
                   <div class="phone-price">${formatINR(phone.price)}</div>
-                  <div class="phone-emi" onclick="openEmiModal('${phone.id}')" title="Open EMI & Exchange Calculator">EMI from ₹${emi}/mo ↗</div>
+                  <div class="phone-emi" onclick="openEmiModal('${phone.id}')" title="Open EMI & Exchange Calculator">${escapeHTML(t("emiFrom", { emi }))}</div>
                 </div>
               </div>
 
               <ul class="key-specs">
-                <li><strong>Processor</strong> <span>${escapeHTML(phone.processor)}</span></li>
-                <li><strong>Display</strong> <span>${escapeHTML(phone.display)}</span></li>
-                <li><strong>Camera</strong> <span>${escapeHTML(phone.rearCamera)}</span></li>
-                <li><strong>Battery</strong> <span>${escapeHTML(phone.battery)} • ${escapeHTML(phone.charging)}</span></li>
+                <li><strong>${escapeHTML(t("lblProcessor"))}</strong> <span>${escapeHTML(phone.processor)}</span></li>
+                <li><strong>${escapeHTML(t("lblDisplay"))}</strong> <span>${escapeHTML(phone.display)}</span></li>
+                <li><strong>${escapeHTML(t("lblCamera"))}</strong> <span>${escapeHTML(phone.rearCamera)}</span></li>
+                <li><strong>${escapeHTML(t("lblBattery"))}</strong> <span>${escapeHTML(phone.battery)} • ${escapeHTML(phone.charging)}</span></li>
               </ul>
             </div>
 
             <div class="card-actions">
-              <button class="btn btn-outline" onclick="openDetailModal('${phone.id}')">Full Specs</button>
+              <button class="btn btn-outline" onclick="openDetailModal('${phone.id}')">${escapeHTML(t("btnFullSpecs"))}</button>
               <button class="btn btn-compare ${isCompared ? "selected" : ""}" onclick="toggleCompare('${phone.id}')">
-                ${isCompared ? "✓ Added" : "+ Compare"}
+                ${escapeHTML(isCompared ? t("btnAddedCompare") : t("btnAddCompare"))}
               </button>
               <a class="btn btn-whatsapp" href="${buildWhatsAppURL(waMsg)}" target="_blank" rel="noopener" title="Enquire on WhatsApp">
-                WhatsApp
+                ${escapeHTML(t("btnWhatsapp"))}
               </a>
             </div>
           </article>
@@ -1930,8 +2157,8 @@
       }).join("");
 
       launchCompareBtn.textContent = count >= 2
-        ? `Compare Now (${count}/3)`
-        : `Select ${2 - count} more to compare`;
+        ? t("compareNowCount", { count })
+        : t("selectMoreCompare", { count: 2 - count });
     }
 
     function toggleCompare(id) {
@@ -2033,7 +2260,7 @@
 
           <div style="margin-top:12px; display:flex; justify-content:flex-end;">
             <a id="${prefix}-wa-quote" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
-              Send This EMI Quote on WhatsApp
+              ${escapeHTML(t("btnSendWa"))}
             </a>
           </div>
         </div>
@@ -2088,6 +2315,7 @@
     }
 
     function openEmiModal(phoneId) {
+      document.getElementById("emiModalTitle").textContent = t("modalEmiTitle");
       document.getElementById("emiModalBody").innerHTML = renderCalculatorHTML(phoneId, "standalone");
       bindCalculatorLogic("standalone");
       document.getElementById("emiModal").classList.add("open");
@@ -2099,44 +2327,44 @@
       const isCompared = state.compareIds.includes(p.id);
       const waMsg = `Hi 65Mobiles! I want to buy/enquire about *${p.name}* (${p.variant}) priced at ${formatINR(p.price)}.`;
 
-      document.getElementById("detailModalTitle").textContent = `${p.name} — Complete Specifications`;
+      document.getElementById("detailModalTitle").textContent = t("modalDetailTitle", { name: p.name });
       document.getElementById("detailModalBody").innerHTML = `
         <div class="detail-hero">
           <div>${renderPhoneSVG(p)}</div>
           <div style="flex:1; min-width:220px;">
-            <span class="spec-score" style="margin-bottom:8px;">${p.score}% 65Mobiles Spec Score</span>
+            <span class="spec-score" style="margin-bottom:8px;">${p.score}% 65Mobiles ${escapeHTML(t("specScore"))}</span>
             <h2 style="font-size:1.45rem; margin-bottom:3px;">${escapeHTML(p.name)}</h2>
             <p style="color:var(--text-muted); margin-bottom:8px;">${escapeHTML(p.variant)}</p>
             <div style="font-size:1.5rem; font-weight:800; color:var(--primary-dark); margin-bottom:12px;">${formatINR(p.price)}</div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn ${isCompared ? "btn-primary" : "btn-compare"}" onclick="toggleCompare('${p.id}'); openDetailModal('${p.id}');">
-                ${isCompared ? "✓ Added to Compare" : "+ Add to Compare"}
+                ${escapeHTML(isCompared ? t("btnAddedCompare") : t("btnAddCompare"))}
               </button>
               <a class="btn btn-whatsapp" href="${buildWhatsAppURL(waMsg)}" target="_blank" rel="noopener">
-                Enquire on WhatsApp
+                ${escapeHTML(t("btnWhatsapp"))}
               </a>
             </div>
           </div>
         </div>
 
         <div class="detail-specs-grid">
-          <div class="spec-box"><div class="spec-box-label">Display</div><div class="spec-box-val">${escapeHTML(p.display)}</div></div>
-          <div class="spec-box"><div class="spec-box-label">Processor</div><div class="spec-box-val">${escapeHTML(p.processor)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">${escapeHTML(t("lblDisplay"))}</div><div class="spec-box-val">${escapeHTML(p.display)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">${escapeHTML(t("lblProcessor"))}</div><div class="spec-box-val">${escapeHTML(p.processor)}</div></div>
           <div class="spec-box"><div class="spec-box-label">RAM &amp; Storage</div><div class="spec-box-val">${escapeHTML(p.ramStorage)}</div></div>
           <div class="spec-box"><div class="spec-box-label">Rear Cameras</div><div class="spec-box-val">${escapeHTML(p.rearCamera)}</div></div>
           <div class="spec-box"><div class="spec-box-label">Front Camera</div><div class="spec-box-val">${escapeHTML(p.frontCamera)}</div></div>
-          <div class="spec-box"><div class="spec-box-label">Battery &amp; Charging</div><div class="spec-box-val">${escapeHTML(p.battery)} • ${escapeHTML(p.charging)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">${escapeHTML(t("lblBattery"))}</div><div class="spec-box-val">${escapeHTML(p.battery)} • ${escapeHTML(p.charging)}</div></div>
           <div class="spec-box"><div class="spec-box-label">Software &amp; Updates</div><div class="spec-box-val">${escapeHTML(p.os)}</div></div>
           <div class="spec-box"><div class="spec-box-label">Weight &amp; Protection</div><div class="spec-box-val">${escapeHTML(p.build)}</div></div>
         </div>
 
         <div class="pros-cons-grid">
           <div class="pros-card">
-            <h4>Why Buy ${escapeHTML(p.name)}</h4>
+            <h4>${escapeHTML(t("whyBuy", { name: p.name }))}</h4>
             <ul>${(p.pros || []).map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
           </div>
           <div class="cons-card">
-            <h4>Things to Consider</h4>
+            <h4>${escapeHTML(t("thingsConsider"))}</h4>
             <ul>${(p.cons || []).map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
           </div>
         </div>
@@ -2151,13 +2379,14 @@
       const phones = getAllPhones();
       const selected = state.compareIds.map(id => phones.find(p => p.id === id)).filter(Boolean);
       const body = document.getElementById("compareModalBody");
+      document.getElementById("compareModalTitle").textContent = t("modalCompareTitle");
 
       if (selected.length < 2) {
         body.innerHTML = `
           <div class="empty-state" style="border:none; padding:32px 12px;">
-            <h3>Select at least 2 smartphones to compare</h3>
-            <p>Click <strong>+ Compare</strong> on any two or three phone cards in the catalog to view a full side-by-side matrix.</p>
-            <button class="btn btn-primary" onclick="closeModal('compareModal')">Browse Smartphones</button>
+            <h3>${escapeHTML(t("selectMoreCompare", { count: 2 - selected.length }))}</h3>
+            <p>${escapeHTML(t("emptyDesc"))}</p>
+            <button class="btn btn-primary" onclick="closeModal('compareModal')">${escapeHTML(t("catAll"))}</button>
           </div>
         `;
         document.getElementById("compareModal").classList.add("open");
@@ -2183,10 +2412,10 @@
           isWinner: p => p.score === maxScore,
           badge: "Top Score"
         },
-        { label: "Processor", vals: selected.map(p => p.processor) },
+        { label: t("lblProcessor"), vals: selected.map(p => p.processor) },
         { label: "RAM & Storage", vals: selected.map(p => p.ramStorage) },
         {
-          label: "Display",
+          label: t("lblDisplay"),
           vals: selected.map(p => p.display),
           isWinner: p => (p.refreshHz || 60) === maxHz && new Set(selected.map(x => x.refreshHz || 60)).size > 1,
           badge: `${maxHz}Hz Smooth`
@@ -2194,7 +2423,7 @@
         { label: "Rear Camera", vals: selected.map(p => p.rearCamera) },
         { label: "Front Camera", vals: selected.map(p => p.frontCamera) },
         {
-          label: "Battery Capacity",
+          label: t("lblBattery"),
           vals: selected.map(p => p.battery),
           isWinner: p => (p.batteryMah || 0) === maxMah && new Set(selected.map(x => x.batteryMah || 0)).size > 1,
           badge: "Biggest Battery"
@@ -2217,9 +2446,9 @@
         <div class="compare-toolbar">
           <label class="toggle-label">
             <input type="checkbox" id="diffOnlyToggle" ${state.diffOnly ? "checked" : ""} />
-            Highlight Differences Only
+            ${escapeHTML(t("diffOnlyLabel"))}
           </label>
-          <span style="font-size:0.84rem; color:var(--text-muted);">Comparing ${selected.length} devices</span>
+          <span style="font-size:0.84rem; color:var(--text-muted);">${escapeHTML(t("comparingCount", { count: selected.length }))}</span>
         </div>
 
         <div class="table-scroll">
@@ -2232,7 +2461,7 @@
                     <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
                       ${renderPhoneSVG(p)}
                       <div style="font-size:0.98rem; font-weight:800; color:var(--text-main);">${escapeHTML(p.name)}</div>
-                      <button class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem;" onclick="removeFromCompareModal('${p.id}')">Remove</button>
+                      <button class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem;" onclick="removeFromCompareModal('${p.id}')">${escapeHTML(t("btnRemove"))}</button>
                     </div>
                   </th>
                 `).join("")}
@@ -2241,7 +2470,7 @@
             <tbody>
               ${visibleRows.map(row => `
                 <tr>
-                  <td>${row.label}</td>
+                  <td>${escapeHTML(row.label)}</td>
                   ${selected.map((p, i) => {
                     const win = row.isWinner ? row.isWinner(p) : false;
                     return `
@@ -2277,6 +2506,7 @@
 
     // Catalog & Shop Settings Manager Modal
     function openManagerModal(activeTab = "add") {
+      document.getElementById("managerModalTitle").textContent = t("modalManagerTitle");
       const body = document.getElementById("managerModalBody");
       body.innerHTML = `
         <div class="tab-bar">
@@ -2595,6 +2825,7 @@
     document.getElementById("openEmiModalBtn").addEventListener("click", () => openEmiModal());
     document.getElementById("openManagerBtn").addEventListener("click", () => openManagerModal("add"));
     document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("langToggleBtn").addEventListener("click", toggleLanguage);
 
     clearCompareBtn.addEventListener("click", () => {
       state.compareIds = [];
@@ -2638,10 +2869,7 @@
     });
 
     // Boot
-    applyTheme(state.theme);
-    initBrands();
-    renderGrid();
-    updateCompareDock();
+    applyLanguage(state.lang);
   </script>
 </body>
 </html>
