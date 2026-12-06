@@ -1,31 +1,29 @@
+# 📱 65Mobiles — Smartphone Finder, Spec Scores & Mobile News
 
-# 📱 65Mobiles — Smartphone Catalog & Comparison Website
+**Live Domain:** [https://65mobile.vercel.com](https://65mobile.vercel.com)
 
-**65Mobiles** is a fast, mobile-responsive smartphone discovery and side-by-side comparison web application built with zero external dependencies using single-file HTML5, CSS3, and Vanilla JavaScript.
+**65Mobiles** is a fast, single-file smartphone discovery, side-by-side comparison, and tech news web application modeled after modern Indian mobile portals—built with zero external dependencies using HTML5, CSS3, and Vanilla JavaScript.
 
 ---
 
 ## ✨ Key Features
 
-- **Instant Live Search:** Filter smartphones in real time by model name, brand, chipset, camera setup, display, or battery capacity.
-- **Smart Filtering & Sorting:**
-  - Filter by **Brand** (`Vivo`, `Samsung`, `OnePlus`, `OPPO`, `Xiaomi`, `Apple`, `Realme`, `Nothing`).
-  - Filter by **Category** (`Camera Beasts`, `Gaming & Performance`, `Battery Kings`, `Best Value`).
-  - Filter by **Indian Price Brackets** (`Under ₹20,000` to `Above ₹70,000`).
-  - Sort by **65Mobiles Spec Score** or **Price** (Low-to-High / High-to-Low).
-- **Side-by-Side Comparison Matrix (Up to 3 Phones):**
-  - Floating bottom comparison dock with quick add/remove controls.
-  - Automatic spec-winner highlights (**Lowest Price**, **Top Score**, **Biggest Battery**, **Fastest Charge**, **120Hz Smooth**).
-  - **Highlight Differences Only** toggle to isolate key spec gaps.
-- **Full Specification Modal:** Detailed hardware breakdown, estimated No-Cost EMI, and *Why Buy / Things to Consider* pros and cons.
-- **Persistent Wishlist (`localStorage`):** Save favorite smartphones directly in the browser without requiring a backend database.
+- **"Let's Find A Mobile" Interactive Finder:** Filter 5G smartphones using a live **Max Budget slider (`₹15,000 – ₹1,00,000`)**, quick feature pills (`50MP+ / Periscope Camera`, `5500mAh+ Battery`, `Flagship Gaming CPU`, `Best Value`), and brand chips.
+- **65Mobiles Spec Scores & 4-Block Spec Cards:** Every smartphone displays an overall Spec Score badge, a 4-part hardware summary (`Performance`, `Display`, `Camera`, `Battery`), and detailed category score bars inside the Full Specs modal.
+- **Popular Comparisons & Side-by-Side Matrix:** Launch 1-tap head-to-head matchups (`Vivo V80 5G vs OnePlus 13R 5G`, `Galaxy S25 vs iPhone 16`, etc.) or compare up to 3 phones with automatic **Lowest Price** / **Top Score** highlights and a **Highlight Differences Only** toggle.
+- **Latest Mobile News, Launches & Reviews:** Filterable news hub (`Launches`, `Reviews`, `Leaks & Rumors`, `Price Drops`) with a full-article reader modal, WhatsApp story sharing, and an in-browser news publisher.
+- **In-Browser Admin (`+ Add Phone / News`):** Add new smartphone listings, publish mobile news stories, and set your store's WhatsApp number in `localStorage` without editing code.
+- **EMI & Exchange Calculator + WhatsApp Store Desk:** Calculate 0% No-Cost EMI with old-phone exchange deductions and send instant smartphone, accessory, or repair enquiries on WhatsApp.
+- **Bilingual (English & ಕನ್ನಡ) + Light/Dark Mode:** Instant language and theme switchers persisted in `localStorage`.
 
 ---
 
-## 📂 Project Structure
+## 📂 Repository Structure
 
 ```text
 65mobiles/
-├── index.html      # Complete single-file application (HTML, CSS, JS, and catalog data)
-├── vercel.json     # Optional static hosting & caching configuration
-└── README.md       # Project documentation
+├── index.html      # Complete single-file web app (UI, styles, catalog, news & logic)
+├── vercel.json     # Vercel routing, security headers & cache configuration
+├── sitemap.xml     # Search engine sitemap for 65mobile.vercel.com
+├── robots.txt      # Crawler rules pointing to sitemap.xml
+└── README.md       # Project overview & deployment instructions
