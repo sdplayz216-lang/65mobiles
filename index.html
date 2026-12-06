@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>65Mobiles — Smartphone Catalog, Comparison, EMI &amp; Repair Hub</title>
+  <meta name="description" content="Explore the latest 5G smartphones, compare specs side by side, calculate EMI & exchange value, and book store or repair services on 65Mobiles." />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f97316;
+      --accent-light: #ffedd5;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 16px 9px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pill-btn.accent-pill {
+      background: var(--primary-light);
+      border-color: #bae6fd;
+      color: var(--primary-dark);
+    }
+
+    .pill-btn.accent-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Hero Strip */
+    .hero-strip {
+      background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #fff;
+      padding: 26px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      margin-bottom: 5px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      max-width: 620px;
+    }
+
+    .quick-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-chip:hover,
+    .cat-chip.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1280px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .brand-chip {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .brand-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .brand-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="tel"], textarea {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    select {
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .results-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .phone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .phone-card.in-compare {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .card-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .spec-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .spec-score small {
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tag-and-save {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-light);
+      color: #c2410c;
+    }
+
+    .custom-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .save-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: 0.15s;
+    }
+
+    .save-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .save-btn.saved {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .card-visual {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+
+    .phone-svg-wrap {
+      width: 82px;
+      height: 130px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-title-block h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+
+    .phone-variant {
+      font-size: 0.79rem;
+      color: var(--text-light);
+      margin-bottom: 7px;
+    }
+
+    .phone-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .phone-emi {
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline dotted;
+    }
+
+    .key-specs {
+      list-style: none;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 11px 0;
+      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .key-specs li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .key-specs li strong {
+      color: var(--text-main);
+      min-width: 76px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-compare {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-compare:hover {
+      background: #bae6fd;
+    }
+
+    .btn-compare.selected {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    /* Store & Repair Section */
+    .store-section {
+      margin-top: 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .store-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .store-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .store-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .store-grid { grid-template-columns: 1fr; }
+    }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .service-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .service-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .service-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .booking-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .booking-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Floating Compare Dock */
+    .compare-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.25);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .compare-dock.visible {
+      transform: translateY(0);
+    }
+
+    .dock-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dock-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .dock-remove {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .dock-remove:hover {
+      color: #fff;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-clear-dock {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-launch-compare {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-launch-compare:hover {
+      background: #ea580c;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #fff;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    /* Details Modal Layout */
+    .detail-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .spec-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .spec-box-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .spec-box-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pros-card, .cons-card {
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .pros-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .cons-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .pros-card h4 { color: #15803d; margin-bottom: 7px; }
+    .cons-card h4 { color: #b91c1c; margin-bottom: 7px; }
+    .pros-card ul, .cons-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* EMI & Exchange Calculator Box */
+    .emi-calc-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .emi-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .emi-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .emi-stat-label {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .emi-stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .emi-stat-val.highlight {
+      color: #4ade80;
+    }
+
+    /* Comparison Table */
+    .compare-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      position: sticky;
+      left: 0;
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 165px;
+      z-index: 2;
+    }
+
+    .compare-table thead th {
+      background: #fff;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .compare-table thead th:first-child {
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    .winner-cell {
+      background: #f0fdf4 !important;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .winner-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--success);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Manager Modal Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1280px;
+      margin: 40px auto 0;
+      padding: 22px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container { padding: 11px 14px; }
+      .card-actions { grid-template-columns: 1fr 1fr; }
+      .card-actions .btn-whatsapp { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" id="resetHomeBtn">
+        <span class="brand-badge">65M</span>
+        <span class="brand-title">65<span>Mobiles</span></span>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search phones, chipsets, cameras..." autocomplete="off" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="pill-btn accent-pill" id="openEmiModalBtn" title="Calculate EMI & Old Phone Exchange">
+          ₹ EMI &amp; Exchange
+        </button>
+        <button class="pill-btn" id="openManagerBtn" title="Add Phones & Configure Shop">
+          + Manage Catalog
+        </button>
+        <button class="pill-btn" id="savedFilterBtn" title="View Saved Smartphones">
+          ♥ Saved <span class="badge-count" id="savedCount">0</span>
+        </button>
+        <button class="pill-btn" id="headerCompareBtn" title="Open Comparison Table">
+          ⇄ Compare <span class="badge-count" id="headerCompareCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-strip">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Find, Compare &amp; Buy Your Next 5G Smartphone</h1>
+        <p>Verified specs, 65Mobiles Spec Scores, instant side-by-side comparison, EMI &amp; exchange estimator, and express repair booking.</p>
+      </div>
+      <div class="quick-categories" id="categoryChips">
+        <button class="cat-chip active" data-cat="all">All Phones</button>
+        <button class="cat-chip" data-cat="camera">Camera Beasts</button>
+        <button class="cat-chip" data-cat="gaming">Gaming &amp; Performance</button>
+        <button class="cat-chip" data-cat="battery">Battery Kings</button>
+        <button class="cat-chip" data-cat="value">Best Value</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog -->
+  <main class="main-container">
+    <!-- Filter Bar -->
+    <section class="filter-bar" aria-label="Filter smartphones">
+      <div class="brand-scroll" id="brandChips"></div>
+
+      <div class="filter-controls">
+        <div class="select-group">
+          <select id="priceFilter" aria-label="Filter by price">
+            <option value="all">All Price Ranges</option>
+            <option value="under20">Under ₹20,000</option>
+            <option value="20to40">₹20,000 – ₹40,000</option>
+            <option value="40to70">₹40,000 – ₹70,000</option>
+            <option value="above70">Above ₹70,000</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Sort smartphones">
+            <option value="featured">Sort: Featured</option>
+            <option value="scoreDesc">65Mobiles Score: High to Low</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="results-meta" id="resultsCount">Showing 10 smartphones</div>
+      </div>
+    </section>
+
+    <!-- Grid -->
+    <section class="phone-grid" id="phoneGrid" aria-live="polite"></section>
+
+    <!-- Store & Repair Desk Section -->
+    <section class="store-section" id="storeDesk">
+      <div class="store-header">
+        <div>
+          <h2>65Mobiles Store, Accessories &amp; Express Repair Desk</h2>
+          <p>Order smartphones, book same-day screen/battery repairs, or enquire about mobile accessories directly on WhatsApp.</p>
+        </div>
+        <button class="btn btn-outline" onclick="openManagerModal('settings')">⚙ Set Shop WhatsApp Number</button>
+      </div>
+
+      <div class="store-grid">
+        <div class="service-cards">
+          <div class="service-card">
+            <span class="service-icon">📱</span>
+            <h3>5G Smartphone Sales</h3>
+            <p>Brand-new sealed units with GST invoice, instant bank cashback, and old-phone exchange upgrades.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-icon">🛠️</span>
+            <h3>Express Mobile Service</h3>
+            <p>Original-grade display replacement, battery swaps, charging port repair, and software flashing.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-icon">🎧</span>
+            <h3>Covers &amp; Accessories</h3>
+            <p>UV tempered glass, shockproof covers, fast PD chargers, TWS earbuds, neckbands, and pendrives.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-icon">🔄</span>
+            <h3>Instant Old Phone Exchange</h3>
+            <p>Get top resale value for your working or cracked smartphone toward any new 5G model.</p>
+          </div>
+        </div>
+
+        <form class="booking-box" id="serviceBookingForm">
+          <h3>Quick WhatsApp Enquiry / Repair Booking</h3>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="serviceType">Service Required</label>
+              <select id="serviceType" required>
+                <option value="New Smartphone Purchase">New Smartphone Purchase</option>
+                <option value="Screen / Battery Repair">Screen / Battery Repair</option>
+                <option value="Old Phone Exchange Quote">Old Phone Exchange Quote</option>
+                <option value="Mobile Covers, Chargers & Pendrives">Covers, Chargers &amp; Pendrives</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="serviceModel">Phone Model</label>
+              <input type="text" id="serviceModel" placeholder="e.g., Vivo V80 5G / Redmi Note 14" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="customerName">Your Name</label>
+              <input type="text" id="customerName" placeholder="Enter your name" required />
+            </div>
+            <div class="field-group">
+              <label for="serviceNote">Issue / Variant Note</label>
+              <input type="text" id="serviceNote" placeholder="e.g., 8GB/256GB or Display crack" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:10px;">
+            Send Enquiry on WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Compare Tray -->
+  <aside class="compare-dock" id="compareDock" aria-label="Selected phones for comparison">
+    <div class="dock-inner">
+      <div class="dock-items" id="dockItems"></div>
+      <div class="dock-actions">
+        <button class="btn-clear-dock" id="clearCompareBtn">Clear</button>
+        <button class="btn-launch-compare" id="launchCompareBtn">Compare Now</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Phone Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Smartphone Specifications</h3>
+        <button class="close-modal" data-close="detailModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="compareModalTitle">Side-by-Side Smartphone Comparison</h3>
+        <button class="close-modal" data-close="compareModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Standalone EMI & Exchange Calculator Modal -->
+  <div class="modal-backdrop" id="emiModal" role="dialog" aria-modal="true" aria-labelledby="emiModalTitle">
+    <div class="modal-panel" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="emiModalTitle">EMI &amp; Old-Phone Exchange Calculator</h3>
+        <button class="close-modal" data-close="emiModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="emiModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Catalog & Shop Manager Modal -->
+  <div class="modal-backdrop" id="managerModal" role="dialog" aria-modal="true" aria-labelledby="managerModalTitle">
+    <div class="modal-panel" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="managerModalTitle">65Mobiles Catalog &amp; Shop Manager</h3>
+        <button class="close-modal" data-close="managerModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="managerModalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>65Mobiles</strong> — Smartphone Sales, Comparison, Service &amp; Accessories</div>
+    <div>Prices shown are indicative Indian market prices (INR).</div>
+  </footer>
+
+  <script>
+    // Built-in Smartphone Catalog Dataset
+    const DEFAULT_PHONES = [
+      {
+        id: "vivo-v80-5g",
+        name: "Vivo V80 5G",
+        brand: "Vivo",
+        variant: "8GB RAM + 256GB Storage",
+        price: 36999,
+        score: 89,
+        tag: "Trending",
+        categories: ["camera", "value"],
+        colorA: "#0ea5e9",
+        colorB: "#1e3a8a",
+        cameraStyle: "ring",
+        display: "6.78\" 1.5K Curved AMOLED, 120Hz",
+        refreshHz: 120,
+        processor: "MediaTek Dimensity 8350 (4nm)",
+        ramStorage: "8GB / 12GB LPDDR5X, 256GB UFS 3.1",
+        rearCamera: "50MP ZEISS OIS Main + 50MP Ultra-Wide",
+        frontCamera: "50MP Eye-AF Selfie",
+        battery: "5500 mAh",
+        batteryMah: 5500,
+        charging: "90W FlashCharge",
+        chargingW: 90,
+        os: "Funtouch OS 15 (Android 15)",
+        build: "186g, IP68/IP69 Dust & Water Resistant",
+        pros: ["ZEISS co-engineered 50MP dual rear & front cameras", "Slim 7.5mm profile with huge 5500mAh battery", "IP68 + IP69 ingress protection"],
+        cons: ["Mono bottom speaker lacks deep bass", "Pre-installed partner apps on setup"]
+      },
+      {
+        id: "samsung-s25",
+        name: "Samsung Galaxy S25",
+        brand: "Samsung",
+        variant: "12GB RAM + 256GB Storage",
+        price: 74999,
+        score: 94,
+        tag: "Flagship",
+        categories: ["camera", "gaming"],
+        colorA: "#3b82f6",
+        colorB: "#1d4ed8",
+        cameraStyle: "vertical",
+        display: "6.2\" Dynamic LTPO AMOLED 2X, 120Hz",
+        refreshHz: 120,
+        processor: "Snapdragon 8 Elite for Galaxy (3nm)",
+        ramStorage: "12GB LPDDR5X, 256GB UFS 4.0",
+        rearCamera: "50MP OIS + 12MP Ultra-Wide + 10MP 3x Telephoto",
+        frontCamera: "12MP Dual-Pixel AF",
+        battery: "4000 mAh",
+        batteryMah: 4000,
+        charging: "25W Wired + 15W Qi2 Wireless",
+        chargingW: 25,
+        os: "One UI 7 (Android 15) • 7 Yrs Updates",
+        build: "162g, Armor Aluminum 2, IP68",
+        pros: ["Ultra-compact 162g flagship ergonomics", "Class-leading Snapdragon 8 Elite performance", "7 years of OS & security updates"],
+        cons: ["25W charging is slower than rivals", "Charger not included in retail box"]
+      },
+      {
+        id: "oneplus-13r",
+        name: "OnePlus 13R 5G",
+        brand: "OnePlus",
+        variant: "12GB RAM + 256GB Storage",
+        price: 42999,
+        score: 91,
+        tag: "Best Value",
+        categories: ["gaming", "battery", "value"],
+        colorA: "#334155",
+        colorB: "#0f172a",
+        cameraStyle: "circle",
+        display: "6.78\" 1.5K ProXDR LTPO 4.1 AMOLED, 120Hz",
+        refreshHz: 120,
+        processor: "Qualcomm Snapdragon 8 Gen 3 (4nm)",
+        ramStorage: "12GB / 16GB LPDDR5X, 256GB UFS 4.0",
+        rearCamera: "50MP Sony LYT-700 OIS + 50MP 2x Telephoto + 8MP UW",
+        frontCamera: "16MP Wide Selfie",
+        battery: "6000 mAh",
+        batteryMah: 6000,
+        charging: "80W SUPERVOOC (Charger in box)",
+        chargingW: 80,
+        os: "OxygenOS 15 (Android 15)",
+        build: "206g, Gorilla Glass 7i, Alert Slider, IP65",
+        pros: ["Flagship Snapdragon 8 Gen 3 under ₹45,000", "Massive 6000mAh silicon-carbon battery", "Dedicated 50MP 2x portrait telephoto lens"],
+        cons: ["IP65 rating instead of full IP68 submersion", "Front video capped at 1080p"]
+      },
+      {
+        id: "oppo-reno-13-pro",
+        name: "OPPO Reno 13 Pro 5G",
+        brand: "OPPO",
+        variant: "12GB RAM + 256GB Storage",
+        price: 49999,
+        score: 88,
+        tag: "Camera Pro",
+        categories: ["camera"],
+        colorA: "#a855f7",
+        colorB: "#581c87",
+        cameraStyle: "pill",
+        display: "6.83\" 1.5K Quad-Curved AMOLED, 120Hz",
+        refreshHz: 120,
+        processor: "MediaTek Dimensity 8350 (4nm)",
+        ramStorage: "12GB LPDDR5X, 256GB / 512GB UFS 3.1",
+        rearCamera: "50MP OIS + 50MP 3.5x Periscope Telephoto + 8MP UW",
+        frontCamera: "50MP AF Selfie",
+        battery: "5800 mAh",
+        batteryMah: 5800,
+        charging: "80W SUPERVOOC",
+        chargingW: 80,
+        os: "ColorOS 15 (Android 15)",
+        build: "195g, Aerospace Aluminum Frame, IP68/IP69",
+        pros: ["3.5x optical periscope zoom with crisp portraits", "5800mAh battery with 80W fast charging", "IP69 high-pressure water jet resistance"],
+        cons: ["8MP ultra-wide camera is basic for the price", "UFS 3.1 storage instead of UFS 4.0"]
+      },
+      {
+        id: "redmi-note-14-pro-plus",
+        name: "Redmi Note 14 Pro+ 5G",
+        brand: "Xiaomi",
+        variant: "8GB RAM + 256GB Storage",
+        price: 29999,
+        score: 86,
+        tag: "Popular",
+        categories: ["battery", "value"],
+        colorA: "#0d9488",
+        colorB: "#115e59",
+        cameraStyle: "squircle",
+        display: "6.67\" 1.5K Curved AMOLED, 120Hz, 3000 nits",
+        refreshHz: 120,
+        processor: "Snapdragon 7s Gen 3 (4nm)",
+        ramStorage: "8GB / 12GB LPDDR4X, 256GB UFS 2.2",
+        rearCamera: "50MP Light Fusion 800 OIS + 50MP 2.5x + 8MP UW",
+        frontCamera: "20MP Selfie",
+        battery: "6200 mAh",
+        batteryMah: 6200,
+        charging: "90W HyperCharge",
+        chargingW: 90,
+        os: "Xiaomi HyperOS (Android 15)",
+        build: "210g, Gorilla Glass Victus 2, IP68",
+        pros: ["Huge 6200mAh battery with 90W charger included", "Gorilla Glass Victus 2 + IP68 under ₹30,000", "Bright 3000-nit 1.5K OLED display"],
+        cons: ["UFS 2.2 storage is slower for heavy file transfers", "Heavy 210g in-hand feel"]
+      },
+      {
+        id: "samsung-a56-5g",
+        name: "Samsung Galaxy A56 5G",
+        brand: "Samsung",
+        variant: "8GB RAM + 256GB Storage",
+        price: 38999,
+        score: 85,
+        tag: "Reliable",
+        categories: ["value"],
+        colorA: "#6366f1",
+        colorB: "#312e81",
+        cameraStyle: "vertical",
+        display: "6.7\" FHD+ Super AMOLED, 120Hz",
+        refreshHz: 120,
+        processor: "Samsung Exynos 1580 (4nm)",
+        ramStorage: "8GB / 12GB RAM, 256GB Storage",
+        rearCamera: "50MP OIS + 12MP Ultra-Wide + 5MP Macro",
+        frontCamera: "12MP HDR Selfie",
+        battery: "5000 mAh",
+        batteryMah: 5000,
+        charging: "45W Super Fast Charging",
+        chargingW: 45,
+        os: "One UI 7 (Android 15) • 6 Yrs Updates",
+        build: "198g, Metal Frame, Gorilla Glass Victus+, IP67",
+        pros: ["6 years of guaranteed Android & security updates", "45W charging upgrade over older A-series", "Clean, reliable One UI experience"],
+        cons: ["No dedicated telephoto camera", "Charger sold separately"]
+      },
+      {
+        id: "iphone-16",
+        name: "Apple iPhone 16",
+        brand: "Apple",
+        variant: "128GB Storage",
+        price: 79900,
+        score: 93,
+        tag: "iOS",
+        categories: ["camera", "gaming"],
+        colorA: "#2563eb",
+        colorB: "#1e40af",
+        cameraStyle: "pill",
+        display: "6.1\" Super Retina XDR OLED, 60Hz",
+        refreshHz: 60,
+        processor: "Apple A18 (3nm) • 5-core GPU",
+        ramStorage: "8GB RAM, 128GB / 256GB NVMe",
+        rearCamera: "48MP Fusion OIS + 12MP Ultra-Wide Macro",
+        frontCamera: "12MP TrueDepth AF",
+        battery: "3561 mAh",
+        batteryMah: 3561,
+        charging: "30W USB-C + 25W MagSafe Wireless",
+        chargingW: 30,
+        os: "iOS 18 with Apple Intelligence",
+        build: "170g, Ceramic Shield, Action + Camera Control, IP68",
+        pros: ["A18 chip delivers top-tier gaming & video rendering", "Industry-best 4K Dolby Vision video stabilization", "Camera Control button & MagSafe ecosystem"],
+        cons: ["60Hz display refresh rate at ₹79,900", "USB-C port limited to USB 2.0 speeds"]
+      },
+      {
+        id: "realme-gt-7-pro",
+        name: "Realme GT 7 Pro",
+        brand: "Realme",
+        variant: "12GB RAM + 256GB Storage",
+        price: 54999,
+        score: 92,
+        tag: "Performance",
+        categories: ["gaming", "battery"],
+        colorA: "#ea580c",
+        colorB: "#9a3412",
+        cameraStyle: "squircle",
+        display: "6.78\" Eco2 OLED Plus LTPO, 120Hz",
+        refreshHz: 120,
+        processor: "Snapdragon 8 Elite (3nm)",
+        ramStorage: "12GB / 16GB LPDDR5X, 256GB / 512GB UFS 4.0",
+        rearCamera: "50MP Sony IMX906 OIS + 50MP 3x Periscope + 8MP UW",
+        frontCamera: "16MP Selfie",
+        battery: "5800 mAh",
+        batteryMah: 5800,
+        charging: "120W Ultra Charge (0-100% in 30m)",
+        chargingW: 120,
+        os: "Realme UI 6.0 (Android 15)",
+        build: "222g, Aluminum Frame, IP68/IP69",
+        pros: ["Most affordable Snapdragon 8 Elite flagship", "Blazing-fast 120W charging + 5800mAh battery", "Ultrasonic fingerprint sensor & IP69 rating"],
+        cons: ["Heavier 222g weight", "8MP ultra-wide camera is average"]
+      },
+      {
+        id: "vivo-t4x-5g",
+        name: "Vivo T4x 5G",
+        brand: "Vivo",
+        variant: "8GB RAM + 128GB Storage",
+        price: 14999,
+        score: 81,
+        tag: "Budget 5G",
+        categories: ["battery", "value"],
+        colorA: "#0284c7",
+        colorB: "#0f172a",
+        cameraStyle: "vertical",
+        display: "6.72\" FHD+ 120Hz Eye-Care LCD",
+        refreshHz: 120,
+        processor: "MediaTek Dimensity 7300 (4nm)",
+        ramStorage: "6GB / 8GB LPDDR4X, 128GB / 256GB UFS 3.1",
+        rearCamera: "50MP AI Main + 2MP Depth",
+        frontCamera: "8MP Selfie",
+        battery: "6500 mAh",
+        batteryMah: 6500,
+        charging: "44W FlashCharge",
+        chargingW: 44,
+        os: "Funtouch OS 15 (Android 15)",
+        build: "204g, MIL-STD-810H Shock Resistance, IP64",
+        pros: ["Massive 6500mAh 2-day battery under ₹15,000", "Fast Dimensity 7300 + UFS 3.1 storage in budget tier", "Dual stereo speakers with 400% volume boost"],
+        cons: ["IPS LCD panel instead of AMOLED", "No ultra-wide lens"]
+      },
+      {
+        id: "nothing-phone-3a-pro",
+        name: "Nothing Phone (3a) Pro",
+        brand: "Nothing",
+        variant: "8GB RAM + 256GB Storage",
+        price: 27999,
+        score: 85,
+        tag: "Unique Design",
+        categories: ["camera", "value"],
+        colorA: "#475569",
+        colorB: "#1e293b",
+        cameraStyle: "circle",
+        display: "6.77\" FHD+ Flexible AMOLED, 120Hz",
+        refreshHz: 120,
+        processor: "Snapdragon 7s Gen 3 (4nm)",
+        ramStorage: "8GB / 12GB RAM, 256GB Storage",
+        rearCamera: "50MP OIS + 50MP 3x Periscope Telephoto + 8MP UW",
+        frontCamera: "50MP 4K Selfie",
+        battery: "5000 mAh",
+        batteryMah: 5000,
+        charging: "50W Fast Charging",
+        chargingW: 50,
+        os: "Nothing OS 3.1 (Android 15) • Bloat-free",
+        build: "211g, Transparent Glass + Glyph LEDs, IP64",
+        pros: ["Rare 3x optical periscope zoom under ₹30,000", "Zero-bloatware Nothing OS 3.1 with Glyph interface", "50MP front camera with 4K video"],
+        cons: ["Charger not included in the box", "Wide 77.5mm chassis"]
+      }
+    ];
+
+    // App State
+    const state = {
+      search: "",
+      brand: "All",
+      priceRange: "all",
+      category: "all",
+      sort: "featured",
+      savedOnly: false,
+      diffOnly: false,
+      compareIds: [],
+      savedIds: JSON.parse(localStorage.getItem("65mobiles_saved") || "[]"),
+      customPhones: JSON.parse(localStorage.getItem("65mobiles_custom_phones") || "[]"),
+      shopWhatsapp: localStorage.getItem("65mobiles_whatsapp") || "919876543210"
+    };
+
+    function getAllPhones() {
+      return [...state.customPhones, ...DEFAULT_PHONES];
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatINR(num) {
+      return "₹" + Math.round(Number(num) || 0).toLocaleString("en-IN");
+    }
+
+    function buildWhatsAppURL(message) {
+      const cleanPhone = (state.shopWhatsapp || "919876543210").replace(/\D/g, "");
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    // DOM References
+    const phoneGrid = document.getElementById("phoneGrid");
+    const brandChips = document.getElementById("brandChips");
+    const categoryChips = document.getElementById("categoryChips");
+    const searchInput = document.getElementById("searchInput");
+    const priceFilter = document.getElementById("priceFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const resultsCount = document.getElementById("resultsCount");
+    const savedFilterBtn = document.getElementById("savedFilterBtn");
+    const savedCount = document.getElementById("savedCount");
+    const headerCompareBtn = document.getElementById("headerCompareBtn");
+    const headerCompareCount = document.getElementById("headerCompareCount");
+    const compareDock = document.getElementById("compareDock");
+    const dockItems = document.getElementById("dockItems");
+    const clearCompareBtn = document.getElementById("clearCompareBtn");
+    const launchCompareBtn = document.getElementById("launchCompareBtn");
+
+    function renderPhoneSVG(phone) {
+      const gradId = `grad-${phone.id}`;
+      let cameraModule = "";
+
+      if (phone.cameraStyle === "circle") {
+        cameraModule = `
+          <circle cx="42" cy="36" r="15" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="37" cy="32" r="4" fill="#38bdf8" opacity="0.8"/>
+          <circle cx="47" cy="32" r="4" fill="#1e293b"/>
+          <circle cx="42" cy="41" r="4.5" fill="#334155"/>
+        `;
+      } else if (phone.cameraStyle === "vertical") {
+        cameraModule = `
+          <circle cx="26" cy="24" r="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+          <circle cx="26" cy="38" r="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+          <circle cx="26" cy="52" r="4.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+          <circle cx="37" cy="31" r="2.2" fill="#fef08a"/>
+        `;
+      } else if (phone.cameraStyle === "pill") {
+        cameraModule = `
+          <rect x="18" y="16" width="18" height="36" rx="9" fill="rgba(15,23,42,0.75)" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="27" cy="25" r="5.2" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+          <circle cx="27" cy="42" r="5.2" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+        `;
+      } else if (phone.cameraStyle === "ring") {
+        cameraModule = `
+          <circle cx="34" cy="34" r="14" fill="#0f172a" stroke="#bae6fd" stroke-width="1.5"/>
+          <circle cx="34" cy="34" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+          <circle cx="53" cy="24" r="2.5" fill="#fef08a"/>
+        `;
+      } else {
+        cameraModule = `
+          <rect x="18" y="16" width="28" height="28" rx="7" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="26" cy="24" r="4.2" fill="#334155"/>
+          <circle cx="38" cy="24" r="4.2" fill="#334155"/>
+          <circle cx="26" cy="36" r="4.2" fill="#38bdf8" opacity="0.75"/>
+          <circle cx="38" cy="36" r="2.5" fill="#fef08a"/>
+        `;
+      }
+
+      return `
+        <svg width="78" height="126" viewBox="0 0 84 134" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="10" y1="6" x2="74" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${escapeHTML(phone.colorA || "#0284c7")}"/>
+              <stop offset="100%" stop-color="${escapeHTML(phone.colorB || "#1e3a8a")}"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="4" width="64" height="126" rx="13" fill="url(#${gradId})" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="13" y="7" width="58" height="120" rx="10" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+          ${cameraModule}
+          <text x="42" y="112" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="7.2" font-weight="700" font-family="sans-serif">${escapeHTML(phone.brand.toUpperCase())}</text>
+        </svg>
+      `;
+    }
+
+    function initBrands() {
+      const phones = getAllPhones();
+      const brands = ["All", ...new Set(phones.map(p => p.brand))];
+      if (!brands.includes(state.brand)) state.brand = "All";
+      brandChips.innerHTML = brands.map(b => `
+        <button class="brand-chip ${state.brand === b ? "active" : ""}" data-brand="${escapeHTML(b)}">${escapeHTML(b)}</button>
+      `).join("");
+    }
+
+    function getFilteredPhones() {
+      return getAllPhones().filter(p => {
+        if (state.savedOnly && !state.savedIds.includes(p.id)) return false;
+        if (state.brand !== "All" && p.brand !== state.brand) return false;
+        if (state.category !== "all" && !(p.categories || []).includes(state.category)) return false;
+
+        if (state.priceRange === "under20" && p.price >= 20000) return false;
+        if (state.priceRange === "20to40" && (p.price < 20000 || p.price > 40000)) return false;
+        if (state.priceRange === "40to70" && (p.price <= 40000 || p.price > 70000)) return false;
+        if (state.priceRange === "above70" && p.price <= 70000) return false;
+
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const haystack = `${p.name} ${p.brand} ${p.processor} ${p.rearCamera} ${p.display} ${p.battery}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (state.sort === "priceAsc") return a.price - b.price;
+        if (state.sort === "priceDesc") return b.price - a.price;
+        if (state.sort === "scoreDesc") return b.score - a.score;
+        return 0;
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredPhones();
+      resultsCount.textContent = `Showing ${list.length} smartphone${list.length === 1 ? "" : "s"}${state.savedOnly ? " (Saved)" : ""}`;
+      savedCount.textContent = state.savedIds.length;
+      savedFilterBtn.classList.toggle("active", state.savedOnly);
+
+      if (!list.length) {
+        phoneGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching smartphones found</h3>
+            <p>Try clearing your search term or switching brand and price filters.</p>
+            <button class="btn btn-primary" onclick="resetAllFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      phoneGrid.innerHTML = list.map(phone => {
+        const isCompared = state.compareIds.includes(phone.id);
+        const isSaved = state.savedIds.includes(phone.id);
+        const emi = Math.round(phone.price / 12).toLocaleString("en-IN");
+        const waMsg = `Hi 65Mobiles! I'm interested in *${phone.name}* (${phone.variant}) listed at ${formatINR(phone.price)}. Is it available in store?`;
+
+        return `
+          <article class="phone-card ${isCompared ? "in-compare" : ""}">
+            <div>
+              <div class="card-top-badges">
+                <span class="spec-score">${phone.score}% <small>Spec Score</small></span>
+                <div class="tag-and-save">
+                  ${phone.isCustom ? `<span class="custom-badge">Store</span>` : ""}
+                  <span class="tag-pill">${escapeHTML(phone.tag)}</span>
+                  <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${phone.id}')" title="${isSaved ? "Remove from Saved" : "Save Smartphone"}" aria-label="Save ${escapeHTML(phone.name)}">
+                    ${isSaved ? "♥" : "♡"}
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-visual">
+                <div class="phone-svg-wrap">${renderPhoneSVG(phone)}</div>
+                <div class="phone-title-block">
+                  <h2>${escapeHTML(phone.name)}</h2>
+                  <div class="phone-variant">${escapeHTML(phone.variant)}</div>
+                  <div class="phone-price">${formatINR(phone.price)}</div>
+                  <div class="phone-emi" onclick="openEmiModal('${phone.id}')" title="Open EMI & Exchange Calculator">EMI from ₹${emi}/mo ↗</div>
+                </div>
+              </div>
+
+              <ul class="key-specs">
+                <li><strong>Processor</strong> <span>${escapeHTML(phone.processor)}</span></li>
+                <li><strong>Display</strong> <span>${escapeHTML(phone.display)}</span></li>
+                <li><strong>Camera</strong> <span>${escapeHTML(phone.rearCamera)}</span></li>
+                <li><strong>Battery</strong> <span>${escapeHTML(phone.battery)} • ${escapeHTML(phone.charging)}</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-outline" onclick="openDetailModal('${phone.id}')">Full Specs</button>
+              <button class="btn btn-compare ${isCompared ? "selected" : ""}" onclick="toggleCompare('${phone.id}')">
+                ${isCompared ? "✓ Added" : "+ Compare"}
+              </button>
+              <a class="btn btn-whatsapp" href="${buildWhatsAppURL(waMsg)}" target="_blank" rel="noopener" title="Enquire on WhatsApp">
+                WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateCompareDock() {
+      const phones = getAllPhones();
+      const count = state.compareIds.length;
+      headerCompareCount.textContent = count;
+      compareDock.classList.toggle("visible", count > 0);
+
+      dockItems.innerHTML = state.compareIds.map(id => {
+        const phone = phones.find(p => p.id === id);
+        if (!phone) return "";
+        return `
+          <span class="dock-pill">
+            ${escapeHTML(phone.name)}
+            <button class="dock-remove" onclick="toggleCompare('${id}')" aria-label="Remove ${escapeHTML(phone.name)}">×</button>
+          </span>
+        `;
+      }).join("");
+
+      launchCompareBtn.textContent = count >= 2
+        ? `Compare Now (${count}/3)`
+        : `Select ${2 - count} more to compare`;
+    }
+
+    function toggleCompare(id) {
+      const idx = state.compareIds.indexOf(id);
+      if (idx > -1) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          alert("You can compare up to 3 smartphones at once. Remove one from the bottom bar first.");
+          return;
+        }
+        state.compareIds.push(id);
+      }
+      renderGrid();
+      updateCompareDock();
+    }
+
+    function toggleSave(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx > -1) {
+        state.savedIds.splice(idx, 1);
+      } else {
+        state.savedIds.push(id);
+      }
+      localStorage.setItem("65mobiles_saved", JSON.stringify(state.savedIds));
+      renderGrid();
+    }
+
+    // EMI & Exchange Calculator Renderer
+    function renderCalculatorHTML(selectedPhoneId, prefix = "modal") {
+      const phones = getAllPhones();
+      const activePhone = phones.find(p => p.id === selectedPhoneId) || phones[0];
+
+      return `
+        <div class="emi-calc-card" id="${prefix}-calc-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.98rem;">Interactive EMI &amp; Exchange Estimator</strong>
+            <span style="font-size:0.78rem; color:var(--text-light);">Instant store finance breakdown</span>
+          </div>
+
+          <div class="emi-calc-grid">
+            <div class="field-group">
+              <label for="${prefix}-phone">Select Smartphone</label>
+              <select id="${prefix}-phone">
+                ${phones.map(p => `<option value="${p.id}" ${p.id === activePhone.id ? "selected" : ""}>${escapeHTML(p.name)} (${formatINR(p.price)})</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="${prefix}-exchange">Old Phone Exchange Value (₹)</label>
+              <input type="number" id="${prefix}-exchange" min="0" max="70000" step="500" value="5000" />
+            </div>
+
+            <div class="field-group">
+              <label for="${prefix}-down">Down Payment (₹)</label>
+              <input type="number" id="${prefix}-down" min="0" max="150000" step="500" value="3000" />
+            </div>
+
+            <div class="field-group">
+              <label for="${prefix}-tenure">EMI Tenure</label>
+              <select id="${prefix}-tenure">
+                <option value="3">3 Months</option>
+                <option value="6">6 Months</option>
+                <option value="9">9 Months</option>
+                <option value="12" selected>12 Months</option>
+                <option value="18">18 Months</option>
+                <option value="24">24 Months</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="${prefix}-rate">Interest Scheme</label>
+              <select id="${prefix}-rate">
+                <option value="0" selected>0% No-Cost EMI</option>
+                <option value="13">13% p.a. Standard Bank EMI</option>
+                <option value="15">15% p.a. Consumer Durable Loan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="emi-summary-strip">
+            <div>
+              <div class="emi-stat-label">Net Payable Price</div>
+              <div class="emi-stat-val" id="${prefix}-net-price">₹0</div>
+            </div>
+            <div>
+              <div class="emi-stat-label">Loan Amount</div>
+              <div class="emi-stat-val" id="${prefix}-loan-amt">₹0</div>
+            </div>
+            <div>
+              <div class="emi-stat-label">Monthly EMI</div>
+              <div class="emi-stat-val highlight" id="${prefix}-monthly-emi">₹0/mo</div>
+            </div>
+            <div>
+              <div class="emi-stat-label">Total Interest</div>
+              <div class="emi-stat-val" id="${prefix}-interest-amt">₹0</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <a id="${prefix}-wa-quote" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+              Send This EMI Quote on WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCalculatorLogic(prefix) {
+      const phoneSel = document.getElementById(`${prefix}-phone`);
+      const exInput = document.getElementById(`${prefix}-exchange`);
+      const downInput = document.getElementById(`${prefix}-down`);
+      const tenureSel = document.getElementById(`${prefix}-tenure`);
+      const rateSel = document.getElementById(`${prefix}-rate`);
+
+      function update() {
+        const phone = getAllPhones().find(p => p.id === phoneSel.value) || getAllPhones()[0];
+        const price = phone.price;
+        const exchange = Math.max(0, Number(exInput.value) || 0);
+        const down = Math.max(0, Number(downInput.value) || 0);
+        const months = Number(tenureSel.value) || 12;
+        const annualRate = Number(rateSel.value) || 0;
+
+        const netPrice = Math.max(0, price - exchange);
+        const principal = Math.max(0, netPrice - down);
+
+        let emi = 0;
+        let totalInterest = 0;
+
+        if (principal > 0) {
+          if (annualRate === 0) {
+            emi = principal / months;
+          } else {
+            const r = annualRate / 12 / 100;
+            emi = (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+            totalInterest = Math.max(0, emi * months - principal);
+          }
+        }
+
+        document.getElementById(`${prefix}-net-price`).textContent = formatINR(netPrice);
+        document.getElementById(`${prefix}-loan-amt`).textContent = formatINR(principal);
+        document.getElementById(`${prefix}-monthly-emi`).textContent = `${formatINR(emi)}/mo`;
+        document.getElementById(`${prefix}-interest-amt`).textContent = formatINR(totalInterest);
+
+        const msg = `Hi 65Mobiles! Please share availability & finance details for *${phone.name}* (${formatINR(price)}):\n• Exchange Value: ${formatINR(exchange)}\n• Down Payment: ${formatINR(down)}\n• Tenure: ${months} months @ ${annualRate}% (${formatINR(emi)}/mo)`;
+        document.getElementById(`${prefix}-wa-quote`).href = buildWhatsAppURL(msg);
+      }
+
+      [phoneSel, exInput, downInput, tenureSel, rateSel].forEach(el => {
+        el.addEventListener("input", update);
+        el.addEventListener("change", update);
+      });
+      update();
+    }
+
+    function openEmiModal(phoneId) {
+      document.getElementById("emiModalBody").innerHTML = renderCalculatorHTML(phoneId, "standalone");
+      bindCalculatorLogic("standalone");
+      document.getElementById("emiModal").classList.add("open");
+    }
+
+    function openDetailModal(id) {
+      const p = getAllPhones().find(item => item.id === id);
+      if (!p) return;
+      const isCompared = state.compareIds.includes(p.id);
+      const waMsg = `Hi 65Mobiles! I want to buy/enquire about *${p.name}* (${p.variant}) priced at ${formatINR(p.price)}.`;
+
+      document.getElementById("detailModalTitle").textContent = `${p.name} — Complete Specifications`;
+      document.getElementById("detailModalBody").innerHTML = `
+        <div class="detail-hero">
+          <div>${renderPhoneSVG(p)}</div>
+          <div style="flex:1; min-width:220px;">
+            <span class="spec-score" style="margin-bottom:8px;">${p.score}% 65Mobiles Spec Score</span>
+            <h2 style="font-size:1.45rem; margin-bottom:3px;">${escapeHTML(p.name)}</h2>
+            <p style="color:var(--text-muted); margin-bottom:8px;">${escapeHTML(p.variant)}</p>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--primary-dark); margin-bottom:12px;">${formatINR(p.price)}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn ${isCompared ? "btn-primary" : "btn-compare"}" onclick="toggleCompare('${p.id}'); openDetailModal('${p.id}');">
+                ${isCompared ? "✓ Added to Compare" : "+ Add to Compare"}
+              </button>
+              <a class="btn btn-whatsapp" href="${buildWhatsAppURL(waMsg)}" target="_blank" rel="noopener">
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-specs-grid">
+          <div class="spec-box"><div class="spec-box-label">Display</div><div class="spec-box-val">${escapeHTML(p.display)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Processor</div><div class="spec-box-val">${escapeHTML(p.processor)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">RAM &amp; Storage</div><div class="spec-box-val">${escapeHTML(p.ramStorage)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Rear Cameras</div><div class="spec-box-val">${escapeHTML(p.rearCamera)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Front Camera</div><div class="spec-box-val">${escapeHTML(p.frontCamera)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Battery &amp; Charging</div><div class="spec-box-val">${escapeHTML(p.battery)} • ${escapeHTML(p.charging)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Software &amp; Updates</div><div class="spec-box-val">${escapeHTML(p.os)}</div></div>
+          <div class="spec-box"><div class="spec-box-label">Weight &amp; Protection</div><div class="spec-box-val">${escapeHTML(p.build)}</div></div>
+        </div>
+
+        <div class="pros-cons-grid">
+          <div class="pros-card">
+            <h4>Why Buy ${escapeHTML(p.name)}</h4>
+            <ul>${(p.pros || []).map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+          </div>
+          <div class="cons-card">
+            <h4>Things to Consider</h4>
+            <ul>${(p.cons || []).map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        ${renderCalculatorHTML(p.id, "detail")}
+      `;
+      bindCalculatorLogic("detail");
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openCompareModal() {
+      const phones = getAllPhones();
+      const selected = state.compareIds.map(id => phones.find(p => p.id === id)).filter(Boolean);
+      const body = document.getElementById("compareModalBody");
+
+      if (selected.length < 2) {
+        body.innerHTML = `
+          <div class="empty-state" style="border:none; padding:32px 12px;">
+            <h3>Select at least 2 smartphones to compare</h3>
+            <p>Click <strong>+ Compare</strong> on any two or three phone cards in the catalog to view a full side-by-side matrix.</p>
+            <button class="btn btn-primary" onclick="closeModal('compareModal')">Browse Smartphones</button>
+          </div>
+        `;
+        document.getElementById("compareModal").classList.add("open");
+        return;
+      }
+
+      const minPrice = Math.min(...selected.map(p => p.price));
+      const maxScore = Math.max(...selected.map(p => p.score));
+      const maxMah = Math.max(...selected.map(p => p.batteryMah || 0));
+      const maxWatt = Math.max(...selected.map(p => p.chargingW || 0));
+      const maxHz = Math.max(...selected.map(p => p.refreshHz || 60));
+
+      const rows = [
+        {
+          label: "Price (India)",
+          vals: selected.map(p => formatINR(p.price)),
+          isWinner: p => p.price === minPrice,
+          badge: "Lowest Price"
+        },
+        {
+          label: "65Mobiles Score",
+          vals: selected.map(p => `${p.score}%`),
+          isWinner: p => p.score === maxScore,
+          badge: "Top Score"
+        },
+        { label: "Processor", vals: selected.map(p => p.processor) },
+        { label: "RAM & Storage", vals: selected.map(p => p.ramStorage) },
+        {
+          label: "Display",
+          vals: selected.map(p => p.display),
+          isWinner: p => (p.refreshHz || 60) === maxHz && new Set(selected.map(x => x.refreshHz || 60)).size > 1,
+          badge: `${maxHz}Hz Smooth`
+        },
+        { label: "Rear Camera", vals: selected.map(p => p.rearCamera) },
+        { label: "Front Camera", vals: selected.map(p => p.frontCamera) },
+        {
+          label: "Battery Capacity",
+          vals: selected.map(p => p.battery),
+          isWinner: p => (p.batteryMah || 0) === maxMah && new Set(selected.map(x => x.batteryMah || 0)).size > 1,
+          badge: "Biggest Battery"
+        },
+        {
+          label: "Charging Speed",
+          vals: selected.map(p => p.charging),
+          isWinner: p => (p.chargingW || 0) === maxWatt && new Set(selected.map(x => x.chargingW || 0)).size > 1,
+          badge: "Fastest Charge"
+        },
+        { label: "Operating System", vals: selected.map(p => p.os) },
+        { label: "Build & Durability", vals: selected.map(p => p.build) }
+      ];
+
+      const visibleRows = state.diffOnly
+        ? rows.filter(r => new Set(r.vals).size > 1)
+        : rows;
+
+      body.innerHTML = `
+        <div class="compare-toolbar">
+          <label class="toggle-label">
+            <input type="checkbox" id="diffOnlyToggle" ${state.diffOnly ? "checked" : ""} />
+            Highlight Differences Only
+          </label>
+          <span style="font-size:0.84rem; color:var(--text-muted);">Comparing ${selected.length} devices</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                ${selected.map(p => `
+                  <th>
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                      ${renderPhoneSVG(p)}
+                      <div style="font-size:0.98rem; font-weight:800; color:var(--text-main);">${escapeHTML(p.name)}</div>
+                      <button class="btn btn-outline" style="padding:4px 10px; font-size:0.75rem;" onclick="removeFromCompareModal('${p.id}')">Remove</button>
+                    </div>
+                  </th>
+                `).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${visibleRows.map(row => `
+                <tr>
+                  <td>${row.label}</td>
+                  ${selected.map((p, i) => {
+                    const win = row.isWinner ? row.isWinner(p) : false;
+                    return `
+                      <td class="${win ? "winner-cell" : ""}">
+                        <div>${escapeHTML(row.vals[i])}</div>
+                        ${win ? `<span class="winner-tag">${row.badge}</span>` : ""}
+                      </td>
+                    `;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("diffOnlyToggle").addEventListener("change", (e) => {
+        state.diffOnly = e.target.checked;
+        openCompareModal();
+      });
+
+      document.getElementById("compareModal").classList.add("open");
+    }
+
+    function removeFromCompareModal(id) {
+      toggleCompare(id);
+      if (state.compareIds.length < 2) {
+        closeModal("compareModal");
+      } else {
+        openCompareModal();
+      }
+    }
+
+    // Catalog & Shop Settings Manager Modal
+    function openManagerModal(activeTab = "add") {
+      const body = document.getElementById("managerModalBody");
+      body.innerHTML = `
+        <div class="tab-bar">
+          <button class="tab-btn ${activeTab === "add" ? "active" : ""}" onclick="openManagerModal('add')">+ Add Smartphone</button>
+          <button class="tab-btn ${activeTab === "manage" ? "active" : ""}" onclick="openManagerModal('manage')">Store Listings (${state.customPhones.length}) &amp; Backup</button>
+          <button class="tab-btn ${activeTab === "settings" ? "active" : ""}" onclick="openManagerModal('settings')">Shop WhatsApp Settings</button>
+        </div>
+
+        ${activeTab === "add" ? `
+          <form id="addPhoneForm" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>Smartphone Name *</label>
+                <input type="text" id="newPhoneName" placeholder="e.g., Vivo V50e 5G" required />
+              </div>
+              <div class="field-group">
+                <label>Brand *</label>
+                <input type="text" id="newPhoneBrand" placeholder="e.g., Vivo, Samsung, Redmi" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>RAM &amp; Storage Variant *</label>
+                <input type="text" id="newPhoneVariant" placeholder="e.g., 8GB RAM + 256GB Storage" required />
+              </div>
+              <div class="field-group">
+                <label>Price in INR (₹) *</label>
+                <input type="number" id="newPhonePrice" min="1000" placeholder="28999" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>65Mobiles Spec Score (1-99)</label>
+                <input type="number" id="newPhoneScore" min="50" max="99" value="87" />
+              </div>
+              <div class="field-group">
+                <label>Badge &amp; Category</label>
+                <select id="newPhoneCat">
+                  <option value="value">Best Value</option>
+                  <option value="camera">Camera Beasts</option>
+                  <option value="gaming">Gaming &amp; Performance</option>
+                  <option value="battery">Battery Kings</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>Processor *</label>
+                <input type="text" id="newPhoneCpu" placeholder="e.g., MediaTek Dimensity 7300" required />
+              </div>
+              <div class="field-group">
+                <label>Display *</label>
+                <input type="text" id="newPhoneDisplay" placeholder="e.g., 6.77&quot; Curved AMOLED, 120Hz" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>Rear Camera *</label>
+                <input type="text" id="newPhoneRear" placeholder="e.g., 50MP Sony OIS + 8MP Ultra-Wide" required />
+              </div>
+              <div class="field-group">
+                <label>Front Camera</label>
+                <input type="text" id="newPhoneFront" placeholder="e.g., 50MP Eye-AF Selfie" value="32MP Selfie" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>Battery (mAh)</label>
+                <input type="number" id="newPhoneMah" value="5500" />
+              </div>
+              <div class="field-group">
+                <label>Charging Speed (Watts)</label>
+                <input type="number" id="newPhoneWatt" value="80" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label>Operating System</label>
+                <input type="text" id="newPhoneOs" value="Android 15" />
+              </div>
+              <div class="field-group">
+                <label>Build &amp; IP Rating</label>
+                <input type="text" id="newPhoneBuild" value="188g, IP68 Dust &amp; Water Resistant" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding:11px;">Save Smartphone to 65Mobiles Catalog</button>
+          </form>
+        ` : ""}
+
+        ${activeTab === "manage" ? `
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn btn-primary" onclick="exportCustomJSON()">Export Store Catalog JSON</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                Import Catalog JSON
+                <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+              </label>
+            </div>
+
+            ${state.customPhones.length === 0 ? `
+              <p style="color:var(--text-muted); font-size:0.9rem;">No custom store listings added yet. Use the <strong>+ Add Smartphone</strong> tab to add phones directly in your browser.</p>
+            ` : `
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${state.customPhones.map(p => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border:1px solid var(--border); border-radius:10px;">
+                    <div>
+                      <strong>${escapeHTML(p.name)}</strong> <span style="color:var(--text-muted); font-size:0.84rem;">(${escapeHTML(p.variant)})</span>
+                      <div style="font-size:0.84rem; color:var(--primary-dark); font-weight:700;">${formatINR(p.price)}</div>
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteCustomPhone('${p.id}')">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        ` : ""}
+
+        ${activeTab === "settings" ? `
+          <form id="whatsappSettingsForm" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="field-group">
+              <label for="shopWaInput">Shop WhatsApp Number (Include Country Code, e.g., 919876543210)</label>
+              <input type="tel" id="shopWaInput" value="${escapeHTML(state.shopWhatsapp)}" placeholder="919876543210" required />
+            </div>
+            <p style="font-size:0.83rem; color:var(--text-muted);">
+              All "WhatsApp", "Send EMI Quote", and "Repair Booking" buttons across 65Mobiles will route customer messages directly to this number.
+            </p>
+            <button type="submit" class="btn btn-whatsapp" style="width:fit-content; padding:10px 18px;">Save WhatsApp Number</button>
+          </form>
+        ` : ""}
+      `;
+
+      if (activeTab === "add") {
+        document.getElementById("addPhoneForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("newPhoneName").value.trim();
+          const brand = document.getElementById("newPhoneBrand").value.trim();
+          const variant = document.getElementById("newPhoneVariant").value.trim();
+          const price = Number(document.getElementById("newPhonePrice").value) || 25000;
+          const score = Math.min(99, Math.max(50, Number(document.getElementById("newPhoneScore").value) || 85));
+          const cat = document.getElementById("newPhoneCat").value;
+          const cpu = document.getElementById("newPhoneCpu").value.trim();
+          const display = document.getElementById("newPhoneDisplay").value.trim();
+          const rear = document.getElementById("newPhoneRear").value.trim();
+          const front = document.getElementById("newPhoneFront").value.trim() || "32MP Selfie";
+          const mah = Number(document.getElementById("newPhoneMah").value) || 5000;
+          const watt = Number(document.getElementById("newPhoneWatt").value) || 45;
+          const os = document.getElementById("newPhoneOs").value.trim() || "Android 15";
+          const build = document.getElementById("newPhoneBuild").value.trim() || "IP68 Rated";
+
+          const newPhone = {
+            id: "custom-" + Date.now(),
+            name,
+            brand,
+            variant,
+            price,
+            score,
+            tag: "In Stock",
+            isCustom: true,
+            categories: [cat],
+            colorA: "#0284c7",
+            colorB: "#1e3a8a",
+            cameraStyle: "ring",
+            display,
+            refreshHz: 120,
+            processor: cpu,
+            ramStorage: variant,
+            rearCamera: rear,
+            frontCamera: front,
+            battery: `${mah} mAh`,
+            batteryMah: mah,
+            charging: `${watt}W Fast Charging`,
+            chargingW: watt,
+            os,
+            build,
+            pros: [`${mah}mAh battery with ${watt}W fast charging`, `${display}`, `Available at 65Mobiles store`],
+            cons: ["Check in-store color availability"]
+          };
+
+          state.customPhones.unshift(newPhone);
+          localStorage.setItem("65mobiles_custom_phones", JSON.stringify(state.customPhones));
+          initBrands();
+          renderGrid();
+          openManagerModal("manage");
+        });
+      }
+
+      if (activeTab === "manage") {
+        const importInput = document.getElementById("importJsonInput");
+        if (importInput) {
+          importInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              try {
+                const parsed = JSON.parse(ev.target.result);
+                if (!Array.isArray(parsed)) throw new Error("Invalid JSON array");
+                state.customPhones = parsed;
+                localStorage.setItem("65mobiles_custom_phones", JSON.stringify(state.customPhones));
+                initBrands();
+                renderGrid();
+                openManagerModal("manage");
+              } catch (err) {
+                alert("Could not import JSON file. Ensure it is a valid 65Mobiles catalog JSON export.");
+              }
+            };
+            reader.readAsText(file);
+          });
+        }
+      }
+
+      if (activeTab === "settings") {
+        document.getElementById("whatsappSettingsForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const num = document.getElementById("shopWaInput").value.trim();
+          state.shopWhatsapp = num || "919876543210";
+          localStorage.setItem("65mobiles_whatsapp", state.shopWhatsapp);
+          renderGrid();
+          closeModal("managerModal");
+        });
+      }
+
+      document.getElementById("managerModal").classList.add("open");
+    }
+
+    function deleteCustomPhone(id) {
+      state.customPhones = state.customPhones.filter(p => p.id !== id);
+      state.compareIds = state.compareIds.filter(cid => cid !== id);
+      localStorage.setItem("65mobiles_custom_phones", JSON.stringify(state.customPhones));
+      initBrands();
+      renderGrid();
+      updateCompareDock();
+      openManagerModal("manage");
+    }
+
+    function exportCustomJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.customPhones, null, 2));
+      const dl = document.createElement("a");
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", "65mobiles-store-catalog.json");
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function resetAllFilters() {
+      state.search = "";
+      state.brand = "All";
+      state.priceRange = "all";
+      state.category = "all";
+      state.sort = "featured";
+      state.savedOnly = false;
+
+      searchInput.value = "";
+      priceFilter.value = "all";
+      sortSelect.value = "featured";
+
+      document.querySelectorAll(".cat-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === "all");
+      });
+      initBrands();
+      renderGrid();
+    }
+
+    // Event Listeners
+    brandChips.addEventListener("click", (e) => {
+      if (e.target.matches(".brand-chip")) {
+        state.brand = e.target.dataset.brand;
+        initBrands();
+        renderGrid();
+      }
+    });
+
+    categoryChips.addEventListener("click", (e) => {
+      if (e.target.matches(".cat-chip")) {
+        state.category = e.target.dataset.cat;
+        document.querySelectorAll(".cat-chip").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        renderGrid();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    priceFilter.addEventListener("change", (e) => {
+      state.priceRange = e.target.value;
+      renderGrid();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    savedFilterBtn.addEventListener("click", () => {
+      state.savedOnly = !state.savedOnly;
+      renderGrid();
+    });
+
+    headerCompareBtn.addEventListener("click", openCompareModal);
+    launchCompareBtn.addEventListener("click", openCompareModal);
+    document.getElementById("openEmiModalBtn").addEventListener("click", () => openEmiModal());
+    document.getElementById("openManagerBtn").addEventListener("click", () => openManagerModal("add"));
+
+    clearCompareBtn.addEventListener("click", () => {
+      state.compareIds = [];
+      renderGrid();
+      updateCompareDock();
+    });
+
+    document.getElementById("serviceBookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const service = document.getElementById("serviceType").value;
+      const model = document.getElementById("serviceModel").value.trim();
+      const name = document.getElementById("customerName").value.trim();
+      const note = document.getElementById("serviceNote").value.trim();
+
+      const msg = `Hello 65Mobiles!\n*Name:* ${name}\n*Service:* ${service}\n*Device Model:* ${model}${note ? `\n*Details:* ${note}` : ""}`;
+      window.open(buildWhatsAppURL(msg), "_blank", "noopener");
+    });
+
+    document.getElementById("resetHomeBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      resetAllFilters();
+    });
+
+    document.querySelectorAll(".close-modal").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("detailModal");
+        closeModal("compareModal");
+        closeModal("emiModal");
+        closeModal("managerModal");
+      }
+    });
+
+    // Boot
+    initBrands();
+    renderGrid();
+    updateCompareDock();
+  </script>
+</body>
+</html>
