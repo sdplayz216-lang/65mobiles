@@ -5,27 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>65Mobiles — Smartphone Catalog, Comparison, EMI &amp; Repair Hub</title>
   <meta name="description" content="Explore the latest 5G smartphones, compare specs side by side, calculate EMI & exchange value, and book store or repair services on 65Mobiles." />
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("65mobiles_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <style>
     :root {
       --primary: #0284c7;
       --primary-dark: #0369a1;
       --primary-light: #e0f2fe;
+      --primary-contrast: #ffffff;
       --accent: #f97316;
       --accent-light: #ffedd5;
+      --accent-text: #c2410c;
       --success: #16a34a;
       --success-bg: #dcfce7;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
       --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --header-bg: rgba(255, 255, 255, 0.96);
       --border: #e2e8f0;
+      --border-hover: #cbd5e1;
       --text-main: #0f172a;
       --text-muted: #475569;
       --text-light: #64748b;
+      --booking-bg: #f0f9ff;
+      --booking-border: #bae6fd;
+      --pros-bg: #f0fdf4;
+      --pros-border: #bbf7d0;
+      --pros-title: #15803d;
+      --cons-bg: #fef2f2;
+      --cons-border: #fecaca;
+      --cons-title: #b91c1c;
+      --winner-bg: #f0fdf4;
+      --winner-text: #14532d;
+      --custom-bg: #ede9fe;
+      --custom-text: #6d28d9;
+      --saved-bg: #fef2f2;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
       --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #38bdf8;
+      --primary-dark: #7dd3fc;
+      --primary-light: rgba(56, 189, 248, 0.16);
+      --primary-contrast: #0f172a;
+      --accent: #fb923c;
+      --accent-light: rgba(251, 146, 60, 0.16);
+      --accent-text: #fdba74;
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.15);
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --header-bg: rgba(17, 24, 39, 0.94);
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --booking-bg: rgba(14, 165, 233, 0.08);
+      --booking-border: rgba(56, 189, 248, 0.25);
+      --pros-bg: rgba(34, 197, 94, 0.1);
+      --pros-border: rgba(74, 222, 128, 0.25);
+      --pros-title: #4ade80;
+      --cons-bg: rgba(239, 68, 68, 0.1);
+      --cons-border: rgba(248, 113, 113, 0.25);
+      --cons-title: #f87171;
+      --winner-bg: rgba(34, 197, 94, 0.15);
+      --winner-text: #86efac;
+      --custom-bg: rgba(167, 139, 250, 0.18);
+      --custom-text: #c4b5fd;
+      --saved-bg: rgba(239, 68, 68, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -40,6 +105,7 @@
       color: var(--text-main);
       line-height: 1.5;
       padding-bottom: 96px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Header */
@@ -47,7 +113,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -72,7 +138,7 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), #2563eb);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
       font-weight: 800;
       font-size: 1.1rem;
@@ -95,7 +161,7 @@
     .search-box {
       flex: 1;
       min-width: 220px;
-      max-width: 420px;
+      max-width: 400px;
       position: relative;
     }
 
@@ -112,7 +178,7 @@
 
     .search-box input:focus {
       outline: none;
-      background: #fff;
+      background: var(--surface);
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-light);
     }
@@ -140,7 +206,7 @@
       padding: 7px 13px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text-main);
       font-size: 0.84rem;
       font-weight: 600;
@@ -156,19 +222,19 @@
     .pill-btn.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
     }
 
     .pill-btn.accent-pill {
       background: var(--primary-light);
-      border-color: #bae6fd;
+      border-color: transparent;
       color: var(--primary-dark);
     }
 
     .pill-btn.accent-pill:hover {
       background: var(--primary);
       border-color: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
     }
 
     .badge-count {
@@ -309,7 +375,7 @@
       padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text-main);
       font-size: 0.88rem;
       font-family: inherit;
@@ -355,7 +421,7 @@
     .phone-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: var(--border-hover);
     }
 
     .phone-card.in-compare {
@@ -402,7 +468,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       background: var(--accent-light);
-      color: #c2410c;
+      color: var(--accent-text);
     }
 
     .custom-badge {
@@ -410,8 +476,8 @@
       font-weight: 700;
       padding: 3px 7px;
       border-radius: 6px;
-      background: #ede9fe;
-      color: #6d28d9;
+      background: var(--custom-bg);
+      color: var(--custom-text);
     }
 
     .save-btn {
@@ -433,7 +499,7 @@
     }
 
     .save-btn.saved {
-      background: #fef2f2;
+      background: var(--saved-bg);
       border-color: #ef4444;
       color: #ef4444;
     }
@@ -530,7 +596,7 @@
     }
 
     .btn-outline {
-      background: #fff;
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text-main);
     }
@@ -546,17 +612,17 @@
     }
 
     .btn-compare:hover {
-      background: #bae6fd;
+      filter: brightness(1.06);
     }
 
     .btn-compare.selected {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
     }
 
     .btn-primary:hover {
@@ -573,13 +639,13 @@
     }
 
     .btn-danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #dc2626;
+      background: var(--cons-bg);
+      border-color: var(--cons-border);
+      color: var(--cons-title);
     }
 
     .btn-danger:hover {
-      background: #fee2e2;
+      filter: brightness(0.95);
     }
 
     /* Store & Repair Section */
@@ -654,8 +720,8 @@
     }
 
     .booking-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
+      background: var(--booking-bg);
+      border: 1px solid var(--booking-border);
       border-radius: 12px;
       padding: 18px;
       display: flex;
@@ -696,7 +762,7 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 48px 20px;
-      background: #fff;
+      background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
@@ -720,7 +786,8 @@
       z-index: 45;
       background: #0f172a;
       color: #fff;
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.25);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.35);
       transform: translateY(100%);
       transition: transform 0.25s ease;
     }
@@ -809,7 +876,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(2, 6, 23, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -822,7 +889,9 @@
     }
 
     .modal-panel {
-      background: #fff;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
       width: 100%;
       max-width: 960px;
       max-height: 90vh;
@@ -855,6 +924,7 @@
 
     .close-modal {
       background: var(--bg);
+      color: var(--text-main);
       border: 1px solid var(--border);
       width: 34px;
       height: 34px;
@@ -924,23 +994,23 @@
     }
 
     .pros-card {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+      background: var(--pros-bg);
+      border: 1px solid var(--pros-border);
     }
 
     .cons-card {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: var(--cons-bg);
+      border: 1px solid var(--cons-border);
     }
 
-    .pros-card h4 { color: #15803d; margin-bottom: 7px; }
-    .cons-card h4 { color: #b91c1c; margin-bottom: 7px; }
+    .pros-card h4 { color: var(--pros-title); margin-bottom: 7px; }
+    .cons-card h4 { color: var(--cons-title); margin-bottom: 7px; }
     .pros-card ul, .cons-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 
     /* EMI & Exchange Calculator Box */
     .emi-calc-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
     }
@@ -960,6 +1030,7 @@
       color: #fff;
       padding: 14px;
       border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .emi-stat-label {
@@ -1027,7 +1098,7 @@
     .compare-table td:first-child {
       position: sticky;
       left: 0;
-      background: #f8fafc;
+      background: var(--surface-alt);
       font-weight: 700;
       color: var(--text-muted);
       width: 165px;
@@ -1035,19 +1106,19 @@
     }
 
     .compare-table thead th {
-      background: #fff;
+      background: var(--surface);
       text-align: center;
       vertical-align: middle;
     }
 
     .compare-table thead th:first-child {
-      background: #f8fafc;
+      background: var(--surface-alt);
       text-align: left;
     }
 
     .winner-cell {
-      background: #f0fdf4 !important;
-      color: #14532d;
+      background: var(--winner-bg) !important;
+      color: var(--winner-text);
       font-weight: 700;
     }
 
@@ -1058,7 +1129,7 @@
       font-weight: 800;
       text-transform: uppercase;
       background: var(--success);
-      color: #fff;
+      color: var(--primary-contrast);
       padding: 2px 6px;
       border-radius: 4px;
     }
@@ -1066,6 +1137,7 @@
     /* Manager Modal Tabs */
     .tab-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
@@ -1077,6 +1149,7 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
+      color: var(--text-main);
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
@@ -1084,7 +1157,7 @@
 
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: var(--primary-contrast);
       border-color: var(--primary);
     }
 
@@ -1140,6 +1213,10 @@
         </button>
         <button class="pill-btn" id="headerCompareBtn" title="Open Comparison Table">
           ⇄ Compare <span class="badge-count" id="headerCompareCount">0</span>
+        </button>
+        <button class="pill-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
         </button>
       </div>
     </div>
@@ -1609,8 +1686,34 @@
       compareIds: [],
       savedIds: JSON.parse(localStorage.getItem("65mobiles_saved") || "[]"),
       customPhones: JSON.parse(localStorage.getItem("65mobiles_custom_phones") || "[]"),
-      shopWhatsapp: localStorage.getItem("65mobiles_whatsapp") || "919876543210"
+      shopWhatsapp: localStorage.getItem("65mobiles_whatsapp") || "919876543210",
+      theme: document.documentElement.getAttribute("data-theme") || "light"
     };
+
+    // Theme Management
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("65mobiles_theme", theme);
+
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      const btnEl = document.getElementById("themeToggleBtn");
+
+      if (theme === "dark") {
+        iconEl.textContent = "☀️";
+        labelEl.textContent = "Light";
+        btnEl.title = "Switch to Light Mode";
+      } else {
+        iconEl.textContent = "🌙";
+        labelEl.textContent = "Dark";
+        btnEl.title = "Switch to Dark Mode";
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    }
 
     function getAllPhones() {
       return [...state.customPhones, ...DEFAULT_PHONES];
@@ -1701,7 +1804,7 @@
           <rect x="10" y="4" width="64" height="126" rx="13" fill="url(#${gradId})" stroke="#cbd5e1" stroke-width="2"/>
           <rect x="13" y="7" width="58" height="120" rx="10" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
           ${cameraModule}
-          <text x="42" y="112" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="7.2" font-weight="700" font-family="sans-serif">${escapeHTML(phone.brand.toUpperCase())}</text>
+          <text x="42" y="112" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="7.2" font-weight="700" font-family="sans-serif">${escapeHTML(phone.brand.toUpperCase())}</text>
         </svg>
       `;
     }
@@ -2491,6 +2594,7 @@
     launchCompareBtn.addEventListener("click", openCompareModal);
     document.getElementById("openEmiModalBtn").addEventListener("click", () => openEmiModal());
     document.getElementById("openManagerBtn").addEventListener("click", () => openManagerModal("add"));
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
 
     clearCompareBtn.addEventListener("click", () => {
       state.compareIds = [];
@@ -2534,6 +2638,7 @@
     });
 
     // Boot
+    applyTheme(state.theme);
     initBrands();
     renderGrid();
     updateCompareDock();
