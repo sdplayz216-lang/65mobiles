@@ -1,3 +1,9 @@
+
+---
+
+### 2. `vercel.json` (Root Configuration)
+
+```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
