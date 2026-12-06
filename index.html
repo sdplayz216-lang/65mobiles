@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>65Mobiles — Mobile Phones, Specs, Prices, Comparison &amp; Latest News | 65mobile.vercel.com</title>
   <meta name="description" content="65Mobiles (65mobile.vercel.com) — Compare mobile phones, check 65Mobiles Spec Scores, Indian prices, upcoming 5G launches, and latest smartphone news." />
   <meta property="og:title" content="65Mobiles — Smartphone Finder, Comparison &amp; Latest Mobile News" />
@@ -20,7 +20,6 @@
   </script>
   <style>
     :root {
-      /* 91mobiles-inspired Orange & Deep Slate Palette for 65Mobiles */
       --brand-orange: #ff5a00;
       --brand-orange-dark: #e04e00;
       --brand-orange-light: #fff1e8;
@@ -44,6 +43,7 @@
       --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
       --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.18);
       --radius: 10px;
+      --bottom-nav-h: 62px;
     }
 
     [data-theme="dark"] {
@@ -235,7 +235,7 @@
       border-radius: 999px;
     }
 
-    /* 91mobiles-style Secondary Category Nav Bar */
+    /* Horizontal Category Nav Bar */
     .sub-nav {
       background: #1e293b;
       color: #fff;
@@ -278,7 +278,7 @@
       padding: 0 20px;
     }
 
-    /* 91mobiles "Let's Find A Mobile" Hero Finder + Trending Launches */
+    /* "Let's Find A Mobile" Hero Finder + Popular Comparisons */
     .finder-hero-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -375,7 +375,7 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* Popular Comparisons Box (Right side of Hero) */
+    /* Popular Comparisons Box */
     .vs-list {
       display: flex;
       flex-direction: column;
@@ -446,7 +446,7 @@
       gap: 8px;
     }
 
-    select, input[type="text"], input[type="number"], input[type="tel"], textarea {
+    select, input[type="text"], input[type="number"], input[type="tel"], input[type="url"], textarea {
       padding: 7px 11px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -456,7 +456,7 @@
       font-family: inherit;
     }
 
-    /* 91mobiles-Style Horizontal/Grid Smartphone Cards */
+    /* Smartphone Cards */
     .phone-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -517,6 +517,59 @@
       text-transform: uppercase;
     }
 
+    /* Phone Photo + Vector Fallback Container */
+    .phone-visual-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .phone-visual-box.has-photo {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px;
+    }
+
+    .phone-visual-box.has-photo.is-fallback {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .phone-visual-box.size-card {
+      width: 72px;
+      height: 108px;
+    }
+
+    .phone-visual-box.size-detail {
+      width: 108px;
+      height: 162px;
+    }
+
+    .phone-visual-box.size-compare {
+      width: 74px;
+      height: 112px;
+      margin: 0 auto;
+    }
+
+    .phone-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .m91-info {
       flex: 1;
     }
@@ -561,7 +614,7 @@
       text-decoration: underline dotted;
     }
 
-    /* 4-Block Spec Matrix inside Card (Classic 91mobiles style) */
+    /* 4-Block Spec Matrix inside Card */
     .m91-specs-4 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -670,7 +723,7 @@
       background: rgba(239, 68, 68, 0.1);
     }
 
-    /* Mobile News & Reviews Section (91mobiles News Feed) */
+    /* Mobile News & Reviews Section */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -817,6 +870,106 @@
       cursor: pointer;
     }
 
+    /* 91mobiles-Style Fixed Mobile Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        background: var(--surface);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .bnav-item {
+        position: relative;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        padding: 8px 4px 7px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .bnav-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 22%;
+        right: 22%;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--brand-orange);
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .bnav-item.active {
+        color: var(--brand-orange);
+      }
+
+      .bnav-item.active::before {
+        opacity: 1;
+      }
+
+      .bnav-icon-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+      }
+
+      .bnav-badge {
+        position: absolute;
+        top: -4px;
+        right: -11px;
+        background: var(--brand-orange);
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 800;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .bnav-badge.empty {
+        display: none;
+      }
+
+      /* Position compare dock cleanly above the bottom nav bar on mobile */
+      .compare-dock {
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+        padding: 9px 14px;
+      }
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -950,7 +1103,7 @@
       background: var(--brand-orange);
     }
 
-    /* Forms */
+    /* Forms & Live Preview */
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -972,6 +1125,17 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .url-preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
     footer {
@@ -1025,7 +1189,7 @@
       </div>
     </div>
 
-    <!-- 91mobiles-style Horizontal Nav Bar -->
+    <!-- Horizontal Nav Bar -->
     <nav class="sub-nav" aria-label="Primary sections">
       <div class="sub-nav-inner">
         <button class="sub-nav-link active" data-nav="mobiles" data-i18n="navMobiles">Mobiles</button>
@@ -1039,7 +1203,7 @@
   </header>
 
   <main class="container">
-    <!-- 91mobiles-style "Let's Find A Mobile" + Popular Comparisons -->
+    <!-- "Let's Find A Mobile" + Popular Comparisons -->
     <section class="finder-hero-grid" id="finderSection">
       <div class="panel-card">
         <div class="panel-title">
@@ -1091,7 +1255,7 @@
 
     <section class="phone-grid" id="phoneGrid" aria-live="polite"></section>
 
-    <!-- Latest Mobile News & Reviews Section (91mobiles News Feed) -->
+    <!-- Latest Mobile News & Reviews Section -->
     <div class="section-bar" id="newsAnchor">
       <h2 data-i18n="newsSectionTitle">Latest Mobile News, Launches &amp; Reviews</h2>
       <div class="quick-pills" style="margin-bottom:0;" id="newsCatPills">
@@ -1154,6 +1318,71 @@
       </div>
     </div>
   </aside>
+
+  <!-- 91mobiles-Style Fixed Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button type="button" class="bnav-item active" data-bnav="mobiles">
+      <span class="bnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </span>
+      <span data-i18n="bnavMobiles">Mobiles</span>
+    </button>
+
+    <button type="button" class="bnav-item" data-bnav="compare">
+      <span class="bnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3h5v5"></path>
+          <path d="M4 20 21 3"></path>
+          <path d="M21 16v5h-5"></path>
+          <path d="M15 15 21 21"></path>
+          <path d="M4 4l5 5"></path>
+        </svg>
+        <span class="bnav-badge empty" id="bottomCompareBadge">0</span>
+      </span>
+      <span data-i18n="bnavCompare">Compare</span>
+    </button>
+
+    <button type="button" class="bnav-item" data-bnav="news">
+      <span class="bnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+          <path d="M18 14h-8"></path>
+          <path d="M15 18h-5"></path>
+          <path d="M10 6h8v4h-8V6Z"></path>
+        </svg>
+      </span>
+      <span data-i18n="bnavNews">News</span>
+    </button>
+
+    <button type="button" class="bnav-item" data-bnav="emi">
+      <span class="bnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="11" x2="8.01" y2="11"></line>
+          <line x1="12" y1="11" x2="12.01" y2="11"></line>
+          <line x1="16" y1="11" x2="16.01" y2="11"></line>
+          <line x1="8" y1="15" x2="8.01" y2="15"></line>
+          <line x1="12" y1="15" x2="12.01" y2="15"></line>
+          <line x1="16" y1="15" x2="16.01" y2="15"></line>
+        </svg>
+      </span>
+      <span data-i18n="bnavEmi">EMI</span>
+    </button>
+
+    <button type="button" class="bnav-item" data-bnav="store">
+      <span class="bnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </span>
+      <span data-i18n="bnavStore">Store</span>
+    </button>
+  </nav>
 
   <!-- Full Specs Modal -->
   <div class="modal-backdrop" id="detailModal">
@@ -1233,6 +1462,11 @@
         navUpcoming: "Upcoming & Trending",
         navTop10: "Top Spec Score",
         navStore: "Store & Repair",
+        bnavMobiles: "Mobiles",
+        bnavCompare: "Compare",
+        bnavNews: "News",
+        bnavEmi: "EMI",
+        bnavStore: "Store",
         finderTitle1: "Let's Find A",
         finderTitle2: "Mobile",
         resetBtn: "Reset",
@@ -1284,6 +1518,11 @@
         navUpcoming: "ಟ್ರೆಂಡಿಂಗ್ ಫೋನ್‌ಗಳು",
         navTop10: "ಟಾಪ್ ಸ್ಪೆಕ್ ಸ್ಕೋರ್",
         navStore: "ಸ್ಟೋರ್ ಮತ್ತು ರಿಪೇರಿ",
+        bnavMobiles: "ಮೊಬೈಲ್",
+        bnavCompare: "ಹೋಲಿಕೆ",
+        bnavNews: "ಸುದ್ದಿ",
+        bnavEmi: "EMI",
+        bnavStore: "ಸ್ಟೋರ್",
         finderTitle1: "ನಿಮ್ಮ ನೆಚ್ಚಿನ",
         finderTitle2: "ಮೊಬೈಲ್ ಹುಡುಕಿ",
         resetBtn: "ಮರುಹೊಂದಿಸಿ",
@@ -1330,6 +1569,7 @@
         price: 36999,
         score: 89,
         tag: "Trending",
+        imageUrl: "",
         categories: ["camera", "battery", "value"],
         colorA: "#0284c7",
         colorB: "#1e3a8a",
@@ -1351,6 +1591,7 @@
         price: 42999,
         score: 91,
         tag: "Best Value",
+        imageUrl: "",
         categories: ["gaming", "battery", "value"],
         colorA: "#334155",
         colorB: "#0f172a",
@@ -1372,6 +1613,7 @@
         price: 74999,
         score: 94,
         tag: "Flagship",
+        imageUrl: "",
         categories: ["camera", "gaming"],
         colorA: "#2563eb",
         colorB: "#1e3a8a",
@@ -1393,6 +1635,7 @@
         price: 29999,
         score: 86,
         tag: "Popular",
+        imageUrl: "",
         categories: ["battery", "value"],
         colorA: "#0d9488",
         colorB: "#115e59",
@@ -1414,6 +1657,7 @@
         price: 54999,
         score: 92,
         tag: "Gaming Beast",
+        imageUrl: "",
         categories: ["gaming", "battery"],
         colorA: "#ea580c",
         colorB: "#9a3412",
@@ -1435,6 +1679,7 @@
         price: 49999,
         score: 88,
         tag: "Camera Pro",
+        imageUrl: "",
         categories: ["camera", "battery"],
         colorA: "#9333ea",
         colorB: "#581c87",
@@ -1456,6 +1701,7 @@
         price: 79900,
         score: 93,
         tag: "iOS 18",
+        imageUrl: "",
         categories: ["camera", "gaming"],
         colorA: "#1d4ed8",
         colorB: "#1e3a8a",
@@ -1477,6 +1723,7 @@
         price: 27999,
         score: 85,
         tag: "Unique Design",
+        imageUrl: "",
         categories: ["camera", "value"],
         colorA: "#475569",
         colorB: "#1e293b",
@@ -1498,6 +1745,7 @@
         price: 14999,
         score: 81,
         tag: "Budget King",
+        imageUrl: "",
         categories: ["battery", "value"],
         colorA: "#0369a1",
         colorB: "#0f172a",
@@ -1519,6 +1767,7 @@
         price: 38999,
         score: 85,
         tag: "6 Yrs OS",
+        imageUrl: "",
         categories: ["value"],
         colorA: "#4f46e5",
         colorB: "#312e81",
@@ -1667,6 +1916,11 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isSafeImageUrl(url) {
+      const trimmed = String(url || "").trim();
+      return /^https?:\/\//i.test(trimmed) || /^data:image\/(png|jpe?g|webp|gif|svg\+xml);/i.test(trimmed);
+    }
+
     function formatINR(num) {
       return "₹" + Math.round(Number(num) || 0).toLocaleString("en-IN");
     }
@@ -1684,10 +1938,20 @@
       return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
     }
 
-    function renderPhoneSVG(phone) {
-      const gid = `g-${phone.id}`;
+    function setActiveNavState(key) {
+      document.querySelectorAll(".sub-nav-link").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === key);
+      });
+      document.querySelectorAll(".bnav-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.bnav === key);
+      });
+    }
+
+    function renderPhoneSVG(phone, width = 66, height = 108) {
+      const gid = `g-${phone.id}-${width}`;
+      const brandLabel = (phone.brand || "65M").toUpperCase();
       return `
-        <svg width="66" height="108" viewBox="0 0 70 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg width="${width}" height="${height}" viewBox="0 0 70 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="${gid}" x1="6" y1="4" x2="64" y2="110" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="${esc(phone.colorA || "#ff5a00")}"/>
@@ -1698,8 +1962,39 @@
           <circle cx="26" cy="24" r="9" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.2"/>
           <circle cx="26" cy="24" r="4" fill="#38bdf8"/>
           <circle cx="42" cy="20" r="2.5" fill="#fef08a"/>
-          <text x="35" y="95" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="6.8" font-weight="800" font-family="sans-serif">${esc(phone.brand.toUpperCase())}</text>
+          <text x="35" y="95" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="6.8" font-weight="800" font-family="sans-serif">${esc(brandLabel)}</text>
         </svg>
+      `;
+    }
+
+    function renderPhoneVisual(phone, size = "card") {
+      const dims = size === "detail"
+        ? { w: 98, h: 154, cls: "size-detail" }
+        : size === "compare"
+          ? { w: 66, h: 106, cls: "size-compare" }
+          : { w: 66, h: 106, cls: "size-card" };
+
+      const svgMarkup = renderPhoneSVG(phone, dims.w, dims.h);
+      const rawUrl = (phone.imageUrl || "").trim();
+
+      if (isSafeImageUrl(rawUrl)) {
+        return `
+          <div class="phone-visual-box has-photo ${dims.cls}">
+            <img
+              src="${esc(rawUrl)}"
+              alt="${esc(phone.name)}"
+              loading="lazy"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-fallback'); this.nextElementSibling.style.display='flex';"
+            />
+            <div class="svg-fallback" style="display:none;">${svgMarkup}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="phone-visual-box ${dims.cls}">
+          <div class="svg-fallback">${svgMarkup}</div>
+        </div>
       `;
     }
 
@@ -1768,7 +2063,7 @@
         if (state.brand !== "All" && p.brand !== state.brand) return false;
         if (p.price > state.maxBudget) return false;
         if (state.feature !== "all" && !(p.categories || []).includes(state.feature)) return false;
-        if (state.navMode === "upcoming" && !["Trending", "Flagship", "Gaming Beast", "iOS 18"].includes(p.tag)) return false;
+        if (state.navMode === "upcoming" && !["Trending", "Flagship", "Gaming Beast", "iOS 18", "New"].includes(p.tag)) return false;
 
         if (state.search.trim()) {
           const q = state.search.toLowerCase();
@@ -1818,7 +2113,7 @@
               <div class="m91-top">
                 <div style="display:flex; flex-direction:column; align-items:center;">
                   <div class="m91-score-box">${p.score}% <small>Spec Score</small></div>
-                  ${renderPhoneSVG(p)}
+                  ${renderPhoneVisual(p, "card")}
                 </div>
                 <div class="m91-info">
                   <div class="m91-title-row">
@@ -1936,6 +2231,13 @@
       const phones = getAllPhones();
       const c = state.compareIds.length;
       document.getElementById("compareBadge").textContent = c;
+
+      const bottomBadge = document.getElementById("bottomCompareBadge");
+      if (bottomBadge) {
+        bottomBadge.textContent = c;
+        bottomBadge.classList.toggle("empty", c === 0);
+      }
+
       document.getElementById("compareDock").classList.toggle("visible", c > 0);
       document.getElementById("dockPills").innerHTML = state.compareIds.map(id => {
         const p = phones.find(x => x.id === id);
@@ -1953,7 +2255,7 @@
       document.getElementById("detailModalTitle").textContent = `${p.name} — Full Specs & 65Mobiles Score`;
       document.getElementById("detailModalBody").innerHTML = `
         <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border);">
-          ${renderPhoneSVG(p)}
+          ${renderPhoneVisual(p, "detail")}
           <div style="flex:1; min-width:220px;">
             <div class="m91-score-box">${p.score}% <small>65Mobiles Spec Score</small></div>
             <h2 style="font-size:1.4rem;">${esc(p.name)}</h2>
@@ -2042,8 +2344,8 @@
                 <th>Specification</th>
                 ${sel.map(p => `
                   <th style="text-align:center;">
-                    ${renderPhoneSVG(p)}
-                    <div style="font-weight:800; margin-top:4px;">${esc(p.name)}</div>
+                    ${renderPhoneVisual(p, "compare")}
+                    <div style="font-weight:800; margin-top:6px;">${esc(p.name)}</div>
                     <button class="btn btn-outline" style="padding:3px 8px; font-size:0.72rem; margin-top:5px;" onclick="toggleCompare('${p.id}'); openCompareModal();">Remove</button>
                   </th>
                 `).join("")}
@@ -2129,6 +2431,7 @@
       body.innerHTML = `
         <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
           <button class="btn ${tab === "phone" ? "btn-orange" : "btn-outline"}" onclick="openManagerModal('phone')">+ Add Smartphone</button>
+          <button class="btn ${tab === "manage" ? "btn-orange" : "btn-outline"}" onclick="openManagerModal('manage')">Manage Added Phones (${state.customPhones.length})</button>
           <button class="btn ${tab === "news" ? "btn-orange" : "btn-outline"}" onclick="openManagerModal('news')">+ Publish Mobile News</button>
           <button class="btn ${tab === "settings" ? "btn-orange" : "btn-outline"}" onclick="openManagerModal('settings')">Shop WhatsApp</button>
         </div>
@@ -2146,8 +2449,41 @@
               <div class="field"><label>Camera *</label><input type="text" id="mCam" placeholder="50MP OIS + 50MP Front" required /></div>
               <div class="field"><label>Battery *</label><input type="text" id="mBat" placeholder="5500 mAh • 90W" required /></div>
             </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="mImgUrl">Smartphone Image URL (Optional — auto-falls back to vector phone preview)</label>
+              <input type="url" id="mImgUrl" placeholder="https://example.com/phone-image.png" />
+            </div>
+
+            <div class="url-preview-strip">
+              <div id="livePhonePreviewWrap"></div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">
+                <strong style="display:block; color:var(--text-main); margin-bottom:2px;">Card Thumbnail Preview</strong>
+                <span id="livePreviewStatus">Using built-in vector phone preview (no URL entered).</span>
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-orange" style="width:100%; padding:10px;">Save Phone to 65Mobiles</button>
           </form>
+        ` : ""}
+        ${tab === "manage" ? `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${state.customPhones.length === 0 ? `
+              <p style="color:var(--text-muted); font-size:0.88rem; padding:12px 0;">No custom smartphones added yet. Use the <strong>+ Add Smartphone</strong> tab to add listings with optional photo URLs.</p>
+            ` : state.customPhones.map(p => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt);">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  ${renderPhoneVisual(p, "card")}
+                  <div>
+                    <strong>${esc(p.name)}</strong> <span style="font-size:0.8rem; color:var(--text-muted);">(${esc(p.variant)})</span>
+                    <div style="color:var(--brand-orange); font-weight:800; font-size:0.9rem;">${formatINR(p.price)}</div>
+                    <div style="font-size:0.74rem; color:var(--text-light);">${p.imageUrl ? "Custom Image URL" : "Vector Phone Preview"}</div>
+                  </div>
+                </div>
+                <button class="btn btn-outline" style="color:#ef4444; border-color:#ef4444;" onclick="deleteCustomPhone('${p.id}')">Delete</button>
+              </div>
+            `).join("")}
+          </div>
         ` : ""}
         ${tab === "news" ? `
           <form id="addNewsForm">
@@ -2172,16 +2508,59 @@
       `;
 
       if (tab === "phone") {
+        const previewWrap = document.getElementById("livePhonePreviewWrap");
+        const previewStatus = document.getElementById("livePreviewStatus");
+        const urlInput = document.getElementById("mImgUrl");
+        const nameInput = document.getElementById("mName");
+        const brandInput = document.getElementById("mBrand");
+
+        function updateLivePreview() {
+          const url = urlInput.value.trim();
+          const mockPhone = {
+            id: "preview",
+            name: nameInput.value.trim() || "New Phone",
+            brand: brandInput.value.trim() || "65M",
+            imageUrl: url,
+            colorA: "#ff5a00",
+            colorB: "#1e293b"
+          };
+
+          if (!url) {
+            previewWrap.innerHTML = renderPhoneVisual(mockPhone, "card");
+            previewStatus.textContent = "Using built-in vector phone preview (no URL entered).";
+          } else if (!isSafeImageUrl(url)) {
+            previewWrap.innerHTML = renderPhoneVisual({ ...mockPhone, imageUrl: "" }, "card");
+            previewStatus.textContent = "URL must start with http:// or https:// — showing vector fallback.";
+          } else {
+            previewWrap.innerHTML = `
+              <div class="phone-visual-box has-photo size-card">
+                <img
+                  src="${esc(url)}"
+                  alt="Preview"
+                  onload="document.getElementById('livePreviewStatus').textContent='Photo loaded successfully.';"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('is-fallback'); this.nextElementSibling.style.display='flex'; document.getElementById('livePreviewStatus').textContent='Image could not be loaded — vector fallback active.';"
+                />
+                <div class="svg-fallback" style="display:none;">${renderPhoneSVG(mockPhone, 66, 106)}</div>
+              </div>
+            `;
+          }
+        }
+
+        [urlInput, nameInput, brandInput].forEach(el => el.addEventListener("input", updateLivePreview));
+        updateLivePreview();
+
         document.getElementById("addPhoneForm").addEventListener("submit", e => {
           e.preventDefault();
+          const rawImg = urlInput.value.trim();
           state.customPhones.unshift({
             id: "p-" + Date.now(),
-            name: document.getElementById("mName").value.trim(),
-            brand: document.getElementById("mBrand").value.trim(),
+            name: nameInput.value.trim(),
+            brand: brandInput.value.trim(),
             variant: document.getElementById("mVar").value.trim(),
             price: Number(document.getElementById("mPrice").value) || 25000,
             score: Number(document.getElementById("mScore").value) || 86,
             tag: "New",
+            imageUrl: isSafeImageUrl(rawImg) ? rawImg : "",
             categories: [document.getElementById("mCat").value],
             colorA: "#ff5a00",
             colorB: "#1e293b",
@@ -2237,6 +2616,16 @@
       document.getElementById("manageModal").classList.add("open");
     }
 
+    function deleteCustomPhone(id) {
+      state.customPhones = state.customPhones.filter(p => p.id !== id);
+      state.compareIds = state.compareIds.filter(cid => cid !== id);
+      localStorage.setItem("65mobiles_custom_phones", JSON.stringify(state.customPhones));
+      renderBrands();
+      renderPhones();
+      updateDock();
+      openManagerModal("manage");
+    }
+
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
     }
@@ -2254,10 +2643,27 @@
       document.getElementById("budgetReadout").textContent = "Up to ₹1,00,000";
       document.getElementById("sortSelect").value = "featured";
       document.querySelectorAll("#featurePills .finder-pill").forEach(b => b.classList.toggle("active", b.dataset.feat === "all"));
-      document.querySelectorAll(".sub-nav-link").forEach(b => b.classList.toggle("active", b.dataset.nav === "mobiles"));
+      setActiveNavState("mobiles");
       renderBrands();
       renderPhones();
       renderNews();
+    }
+
+    function navigateSection(nav) {
+      setActiveNavState(nav);
+      if (nav === "compare") {
+        openCompareModal();
+      } else if (nav === "emi") {
+        openEmiModal();
+      } else if (nav === "news") {
+        document.getElementById("newsAnchor").scrollIntoView({ behavior: "smooth" });
+      } else if (nav === "store") {
+        document.getElementById("storeAnchor").scrollIntoView({ behavior: "smooth" });
+      } else {
+        state.navMode = nav;
+        renderPhones();
+        document.getElementById("catalogAnchor").scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     // Event Bindings
@@ -2294,23 +2700,11 @@
     });
 
     document.querySelectorAll(".sub-nav-link").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const nav = btn.dataset.nav;
-        document.querySelectorAll(".sub-nav-link").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+      btn.addEventListener("click", () => navigateSection(btn.dataset.nav));
+    });
 
-        if (nav === "compare") {
-          openCompareModal();
-        } else if (nav === "news") {
-          document.getElementById("newsAnchor").scrollIntoView({ behavior: "smooth" });
-        } else if (nav === "store") {
-          document.getElementById("storeAnchor").scrollIntoView({ behavior: "smooth" });
-        } else {
-          state.navMode = nav;
-          renderPhones();
-          document.getElementById("catalogAnchor").scrollIntoView({ behavior: "smooth" });
-        }
-      });
+    document.querySelectorAll(".bnav-item").forEach(btn => {
+      btn.addEventListener("click", () => navigateSection(btn.dataset.bnav));
     });
 
     document.getElementById("searchInput").addEventListener("input", e => {
